@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cicerone — Case study · Nataliya Zhigalina</title>
+  <meta name="description" content="Cicerone: a research-led, inclusive indoor navigation system with adaptive routes, voice and AR guidance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner container">
+      <a class="logo" href="../index.html">
+        <span class="logo-name">Nataliya Zhigalina</span>
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span class="logo-sub">PORTFOLIO &amp; PROJECTS</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case" style="--accent:#6b7f72; --accent-soft:#e4eae4; --accent-line:#cfd9cf;">
+    <aside class="case-nav" aria-label="On this page">
+      <div>
+        <p class="kicker">CICERONE / CASE STUDY</p>
+        <p class="title">On this page</p>
+      </div>
+      <hr>
+      <ol>
+        <li><a href="#overview" class="active"><span>00</span>Overview</a></li>
+        <li><a href="#problem"><span>01</span>The Problem</a></li>
+        <li><a href="#discovery"><span>02</span>Discovery</a></li>
+        <li><a href="#research"><span>03</span>Research</a></li>
+        <li><a href="#personas"><span>04</span>Personas</a></li>
+        <li><a href="#journey"><span>05</span>Journey mapping</a></li>
+        <li><a href="#solution"><span>06</span>The Solution</a></li>
+        <li><a href="#touchpoints"><span>07</span>System touchpoints</a></li>
+        <li><a href="#mvp"><span>08</span>MVP vs. full system</a></li>
+        <li><a href="#feasibility"><span>09</span>Feasibility</a></li>
+        <li><a href="#design"><span>10</span>Design</a></li>
+        <li><a href="#outcome"><span>11</span>Outcome</a></li>
+        <li><a href="#reflection"><span>12</span>Reflection</a></li>
+        <li><a href="#tools"><span>13</span>Tools &amp; skills</a></li>
+      </ol>
+      <p class="hint">Select a section to jump to its content.</p>
+    </aside>
+
+    <article class="case-body">
+      <section id="overview">
+        <p class="case-label">Cicerone / Inclusive design</p>
+        <h1 class="case-title">Cicerone — Inclusive Indoor Navigation System</h1>
+        <div class="facts">
+          <p><b>Context:</b> Design for Social Inclusion course, Master's in Human-Computer Interaction, University of Trento.</p>
+          <p><b>My contribution:</b> Research lead, persona development, journey mapping, feasibility analysis</p>
+          <p><b>Team &amp; Duration:</b> 5 people, 7 weeks</p>
+          <p><b>Outcome:</b> Grade 31/30 with Honours</p>
+        </div>
+        <figure class="case-visual">
+          <img src="../assets/img/cicerone/experience.png" width="1376" height="945" alt="Three Cicerone screens: accessible route planning, AR directions and the visually impaired navigation view.">
+          <figcaption>Cicerone UI: accessible route planning, AR guidance and the visually impaired navigation view.</figcaption>
+        </figure>
+      </section>
+
+      <section id="problem">
+        <p class="case-label">01 / Context</p>
+        <h2>The Problem</h2>
+        <p>Most navigation services stop at the front door. Inside complex buildings — universities, hospitals, libraries — people with visual or mobility impairments face what we came to call a digital vacuum: no real-time guidance, unclear signage, unexpected obstacles. What is a mild inconvenience for most users becomes a genuine barrier for others. But we didn't start with disability. We started with a simpler observation.</p>
+      </section>
+
+      <section id="discovery">
+        <p class="case-label">02 / Reframing the problem</p>
+        <h2>Discovery</h2>
+        <p>During the first weeks of the semester, I found myself consistently getting lost inside our own department building in Rovereto. As an international student myself, I knew the feeling firsthand: the frustration of being late to class not because you left too late, but because the building simply didn't make sense. We were all perfectly capable people, and yet – the space was defeating us. That was the trigger.</p>
+        <p class="callout small" style="color:#63866f !important">If "average" users are disoriented, the building is effectively inaccessible for anyone with a disability.</p>
+        <p>This reframe, from "disability problem" to "design mismatch problem", became the foundation of the entire project. It's a principle borrowed from inclusive design: disability is not a property of a person, but of the relationship between a person and their environment.</p>
+        <h3>Literature review</h3>
+        <p>I led the secondary research phase, surveying existing indoor navigation solutions (MapsPeople, Pointr, Lazarillo, NaviLens) and identifying a consistent pattern: most systems either require expensive custom infrastructure, depend on crowdsourced data that quickly becomes outdated, or address only one type of impairment.</p>
+        <p>The indoor navigation and positioning market is growing at an estimated 30–40% CAGR through 2030 — but the accessibility-focused segment remains fragmented and underserved.</p>
+      </section>
+
+      <section id="research">
+        <p class="case-label">03 / Qualitative insights</p>
+        <h2>Research</h2>
+        <h3>Qualitative insights</h3>
+        <p>Rather than relying solely on literature, I sought direct input from people who navigate these environments every day. A conversation with a blind friend — one we'd initially planned as a short interview — ended up being one of the most valuable research sessions of the project. The specific friction points he described (temporary obstacles like moved furniture or construction barriers, the absence of any audio cue when entering a new floor) shaped key features that no desk research had surfaced.</p>
+        <p class="callout" style="padding:0; line-height:1.2">Key insight: real-time obstacle awareness matters more than perfect routing. Not the layout itself, but the unpredictability of indoor environments is the core problem.</p>
+        <figure class="case-visual">
+          <img src="../assets/img/cicerone/ar-guidance.png" width="1376" height="1214" loading="lazy" alt="AR guidance in context: journey view and detailed view with an obstacle warning.">
+          <figcaption>Design response: AR guidance and an obstacle warning address the need for real-time awareness.</figcaption>
+        </figure>
+      </section>
+
+      <section id="personas">
+        <p class="case-label">04 / Distinct needs</p>
+        <h2>Personas</h2>
+        <p>I developed three research-grounded personas, each representing a distinct set of needs and constraints:</p>
+        <h3>Jane: Blind psychology student</h3>
+        <p>Relies entirely on audio and haptic feedback. Her biggest frustration isn't the permanent layout; it's temporary changes: a cleaning cart in the hallway, a door propped open in an unexpected direction. She often runs late because her routes require more time and cognitive load.</p>
+        <h3>Mario: PhD student, wheelchair user</h3>
+        <p>Prioritises efficiency. He knows accessible routes exist — he just needs the system to surface them without making him feel like an edge case. Broken elevators without real-time warnings are his main pain point.</p>
+        <h3>Steven — Campus technician</h3>
+        <p>Frequently works in unfamiliar buildings carrying equipment. Needs hands-free navigation and stair-free routing. Represents the "situational impairment" category — a reminder that accessibility tools serve a much wider population than their primary audience.</p>
+      </section>
+
+      <section id="journey">
+        <p class="case-label">05 / Moments of friction</p>
+        <h2>Journey mapping</h2>
+        <p>For each persona I mapped the full experience: from entering the building to reaching their destination, including moments of friction, emotional states, and decision points. This exercise revealed that the highest-stress moments were not where we initially expected — they occurred at ambiguous intersections and after unexpected route changes, not at building entrances.</p>
+      </section>
+
+      <section id="solution">
+        <p class="case-label">06 / Inclusive navigation</p>
+        <h2>The Solution: Cicerone</h2>
+        <p>Named after the Latin term for a knowledgeable local guide, Cicerone is a multimodal, adaptive indoor navigation system designed to make complex public buildings navigable for everyone.</p>
+        <h3>Core philosophy</h3>
+        <p>Universal Design through specific tools: by solving for the most constrained use cases first, we create a better experience for all users. A courier with a heavy trolley benefits from the same ramp-first routing designed for Mario.</p>
+        <h3>Three navigation modes</h3>
+        <p><strong>Default</strong> — Turn-by-turn guidance with real-time awareness of blocked zones and temporary obstacles.</p>
+        <p><strong>Visually Impaired Mode</strong> — Minimal visual interface, maximised voice guidance, haptic alerts for turns and hazards. Integrates computer vision for real-time obstacle detection via the phone camera.</p>
+        <p><strong>Mobility Impaired Mode</strong> — Routes built exclusively around ramps, wide corridors, and automatic doors. Automatically reroutes when an elevator is reported out of service.</p>
+        <figure class="case-visual">
+          <img src="../assets/img/cicerone/views-preferences.png" width="1376" height="1214" loading="lazy" alt="Accessible navigation views and profile preferences.">
+          <figcaption>Dedicated navigation views and profile preferences support different access needs.</figcaption>
+        </figure>
+      </section>
+
+      <section id="touchpoints">
+        <p class="case-label">07 / Connected touchpoints</p>
+        <h2>System touchpoints</h2>
+        <p><strong>Mobile app</strong> — integrated with institutional apps (e.g., UniTrento) with one-tap access from class schedules</p>
+        <p><strong>Web interface</strong> — for planning routes before arrival</p>
+        <p><strong>Physical kiosks</strong> — interactive screens at key intersections for users who don't have a smartphone or prefer not to use one</p>
+        <p><strong>QR code entry points</strong> — a low-cost fallback that enables navigation without any infrastructure investment</p>
+        <figure class="case-visual">
+          <img src="../assets/img/cicerone/timetable-route.png" width="1376" height="1214" loading="lazy" alt="Lesson dashboard and route choices: launching navigation from the class schedule.">
+          <figcaption>Mobile integration: navigation launches from the class schedule into a route preview.</figcaption>
+        </figure>
+      </section>
+
+      <section id="mvp">
+        <p class="case-label">08 / Phased delivery</p>
+        <h2>MVP vs. full system</h2>
+        <p>One of the more pragmatic contributions of the project was defining two product tiers:</p>
+        <h3>Minimum Viable Product</h3>
+        <p>3D building map + basic route planning, accessible via QR codes. Can be deployed for a single building in days. I built a working prototype of our department using Mappedin.com in under a day — proving the concept's scalability.</p>
+        <h3>Full system</h3>
+        <p>Adds real-time positioning via Wi-Fi triangulation, AR overlays, crowdsourced obstacle reporting, and deep institutional integration.</p>
+        <p>This two-tier model directly addressed a real-world constraint: institutions vary enormously in budget and appetite for change.</p>
+      </section>
+
+      <section id="feasibility">
+        <p class="case-label">09 / TELOS analysis</p>
+        <h2>Feasibility</h2>
+        <p>I led the TELOS feasibility analysis — a framework covering Technical, Economic, Legal, Operational, and Schedule dimensions.</p>
+        <h3>Technical</h3>
+        <p>All core technologies (Wi-Fi triangulation, computer vision, AR, haptic interfaces) are proven and available. The most complex element — real-time indoor AR positioning — is acknowledged as a longer-term challenge; the system is designed to launch with simpler features and evolve.</p>
+        <h3>Economic</h3>
+        <p>Estimated development cost: €120,000–180,000 for a full-featured system. Revenue model: institutional B2B partnerships (universities, hospitals, transport hubs) while keeping the app free for end users. ROI case includes reduced reliance on physical assistance staff and lower signage maintenance costs.</p>
+        <h3>Legal</h3>
+        <p>GDPR compliance by design: computer vision focuses on environmental features, not facial recognition. Data minimisation is a core architectural principle.</p>
+        <h3>Operational</h3>
+        <p>Phased adoption model: institutions can start with the MVP and expand. No mandatory user accounts; QR code entry supports one-time visitors.</p>
+        <h3>Schedule</h3>
+        <p>MVP deployable in one month; full system within a year.</p>
+      </section>
+
+      <section id="design">
+        <p class="case-label">10 / Research into interfaces</p>
+        <h2>Design</h2>
+        <p>My role in this phase was to ensure design decisions mapped back to research findings and persona needs — acting as a bridge between the research and design layers.</p>
+        <h3>Key screens produced:</h3>
+        <ul>
+          <li>Navigation launch from class schedule</li>
+          <li>Route preview and personalisation (routing style, stops)</li>
+          <li>Active navigation with obstacle alerts and rerouting</li>
+          <li>AR navigation mode</li>
+          <li>Accessibility profile settings</li>
+          <li>Crowdsourced obstacle and social place reporting</li>
+        </ul>
+        <figure class="case-visual">
+          <img src="../assets/img/cicerone/journey.png" width="1376" height="1214" loading="lazy" alt="Step-by-step journey: route preview and detailed guidance views.">
+          <figcaption>Route preview and step-by-step guidance connect the research findings to the navigation flow.</figcaption>
+        </figure>
+      </section>
+
+      <section id="outcome">
+        <p class="case-label">11 / Project outcome</p>
+        <h2>Outcome</h2>
+        <p>Cicerone was presented at the final session of the course and awarded 31/30 with Honours.</p>
+        <p>Beyond the grade, the project demonstrated something I consider more important: that inclusive design is not a specialised add-on but a better way to design for everyone. The features that most helped Jane and Mario — real-time rerouting, audio guidance, hands-free interaction — are features that improve the experience for every user.</p>
+      </section>
+
+      <section id="reflection">
+        <p class="case-label">12 / Looking back</p>
+        <h2>Reflection</h2>
+        <h3>What I'm proud of:</h3>
+        <p>The research phase held up. The decision to seek out a blind user for a real interview rather than relying on personas built from literature alone produced insights that shaped the product in concrete, specific ways.</p>
+        <h3>What I'd do differently:</h3>
+        <p>More usability testing on the prototypes, specifically with users across all three persona types. The TELOS analysis gave us confidence in viability, but actual interaction testing on the navigation flows would have strengthened the design rationale considerably.</p>
+        <h3>What this project showed me:</h3>
+        <p>System-level thinking and user-centred design aren't in tension — the best solutions live at their intersection.</p>
+      </section>
+
+      <section id="tools">
+        <p class="case-label">13 / Methods &amp; practice</p>
+        <h2>Tools &amp; skills</h2>
+        <p>Tools: Mappedin.com (prototype), Figma (UI review), academic literature, qualitative interviews</p>
+        <p>Skills demonstrated: user research, persona development, journey mapping, feasibility analysis, inclusive design</p>
+      </section>
+    </article>
+
+    <nav class="case-next" aria-label="More case studies">
+      <a href="brainrot-police.html">← Brainrot Police</a>
+      <a href="gamidoc.html">Next: GamiDoc →</a>
+    </nav>
+  </main>
+
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-left">
+        <p class="footer-title">Let's design with evidence.</p>
+        <p>Applying psychology, cognitive science, and rigorous usability standards to build systems people trust.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:ZhigalinaTasha@gmail.com">ZhigalinaTasha@gmail.com</a>
+          <a href="tel:+14158903412">+1 (415) 890-3412</a>
+        </div>
+        <div class="footer-col">
+          <h3>Networks</h3>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="#" target="_blank" rel="noopener">ReadCV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/case.js"></script>
+</body>
+</html>

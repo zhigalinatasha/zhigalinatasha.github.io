@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brainrot Police — Case study · Nataliya Zhigalina</title>
+  <meta name="description" content="Brainrot Police: an ethical redesign of Instagram grounded in behavioral analysis and nudge theory.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner container">
+      <a class="logo" href="../index.html">
+        <span class="logo-name">Nataliya Zhigalina</span>
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span class="logo-sub">PORTFOLIO &amp; PROJECTS</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case" style="--accent:#77609b; --accent-soft:#ece7f4; --accent-line:#d5cbe3;">
+    <aside class="case-nav" aria-label="On this page">
+      <div>
+        <p class="kicker">ETHICAL DESIGN / SOCIAL INTERACTION</p>
+        <p class="title">Brainrot Police</p>
+      </div>
+      <hr>
+      <ol>
+        <li><a href="#overview" class="active"><span>00</span>Overview</a></li>
+        <li><a href="#problem"><span>01</span>The Problem</a></li>
+        <li><a href="#research"><span>02</span>Research</a></li>
+        <li><a href="#philosophy"><span>03</span>Design Philosophy</a></li>
+        <li><a href="#features"><span>04</span>Feature Concepts</a></li>
+        <li><a href="#outcome"><span>05</span>Outcome</a></li>
+        <li><a href="#reflection"><span>06</span>Reflection</a></li>
+        <li><a href="#tools"><span>07</span>Tools &amp; skills</a></li>
+      </ol>
+      <p class="hint">Select a section to jump to its content.</p>
+    </aside>
+
+    <article class="case-body">
+      <section id="overview">
+        <p class="case-label">Brainrot Police / Ethical design</p>
+        <h1 class="case-title">Brainrot Police — Ethical Redesign of Instagram</h1>
+        <div class="facts">
+          <p>Role: Behavioral Researcher · Feature Conceptualist</p>
+          <p>Context: Master's in HCI, Social Interaction course · University of Trento</p>
+          <p>Team: 4 people · My contribution: addiction pattern analysis, feature ideation</p>
+          <p>Outcome: Grade 30/30</p>
+        </div>
+        <figure class="phones plain single">
+          <img src="../assets/img/brainrot/re-entering.png" width="600" height="1300" alt="Re-entry screen: a small real-world task the user completes before returning to the app.">
+        </figure>
+      </section>
+
+      <section id="problem">
+        <p class="case-label">01 / The Problem</p>
+        <h2>The Problem</h2>
+        <p class="callout tinted">Instagram is not accidentally addictive. It is deliberately so.</p>
+        <p>The platform's design exploits well-documented psychological mechanisms: variable reward schedules, social validation loops, and the absence of any natural stopping point. The result is a product that users often feel controlled by rather than in control of — leading to documented effects on mental health, sleep, productivity, and real-life relationships.</p>
+        <p>The challenge we set ourselves was not to build a less engaging Instagram. It was to build a more honest one: a platform that respects the user's autonomy instead of quietly working against it.</p>
+      </section>
+
+      <section id="research">
+        <p class="case-label">02 / Research: Mapping the avenues of addiction</p>
+        <h2>Research: Mapping the Avenues of Addiction</h2>
+        <p>My primary contribution to this project was the behavioral analysis phase — identifying and mapping the specific design patterns through which Instagram sustains compulsive use.</p>
+        <p>Drawing on psychological literature around habit formation, operant conditioning, and social comparison theory, and building directly on my undergraduate research on internet addiction, I structured the addiction mechanisms into three categories:</p>
+        <h3>Behavioral loops</h3>
+        <p>Infinite scroll removes all natural stopping cues, enabling unconscious, indefinite use</p>
+        <p>Pull-to-refresh mirrors a slot machine: the unpredictability of the reward is precisely what makes it compelling</p>
+        <p>The dopamine cycle — seek, anticipate, receive — is engineered into the core feed experience</p>
+        <h3>Social pressure mechanics</h3>
+        <p>Likes, comments, and follower counts provide quantified social affirmation, making self-worth measurable and therefore gameable</p>
+        <p>"Is typing" indicators and read receipts create a sense of reciprocal obligation that keeps users tethered to the app</p>
+        <p>Notifications are tuned to trigger FOMO rather than to genuinely serve the user</p>
+        <h3>Interface design</h3>
+        <p>High-contrast visuals, autoplay video, and an algorithmically personalised feed are all optimised for retention, not satisfaction</p>
+        <p>This mapping was the foundation everything else was built on. Every design decision we made traced back to a specific mechanism we had identified here.</p>
+      </section>
+
+      <section id="philosophy">
+        <p class="case-label">03 / Design Philosophy</p>
+        <h2>Design Philosophy</h2>
+        <p>We had a clear constraint: don't break Instagram. A redesign that removes what makes the platform valuable is not a solution — it just drives users to a competitor with the same problems.</p>
+        <p>Our approach was grounded in nudge theory: introduce slight resistance and awareness at the right moments, give users genuine control, and trust them to make better decisions when the interface stops hiding information from them.</p>
+        <p>The goal is not to force behaviour change. It is to make the default less exploitative.</p>
+      </section>
+
+      <section id="features">
+        <p class="case-label">04 / Feature Concepts</p>
+        <h2>Feature Concepts</h2>
+        <p>I contributed to the ideation of several features, each mapped directly to a specific addiction pattern we had identified:</p>
+        <h3>Reworked scroll with stopping cues</h3>
+        <p>Rather than an infinite feed, the app surfaces a prompt after a set amount of content. The prompt shows how many times the user has already chosen to load more — and the "quit" button grows progressively larger with each reload. The escalation is deliberate: it mirrors the user's own behaviour back at them.</p>
+        <h3>The Mirror</h3>
+        <p>A front-camera overlay that shows the user their own face while scrolling. The concept is deliberately confrontational: most unconscious scrolling happens with an expression of vacancy or mild distress. Seeing yourself is a moment of pattern interruption that no notification or timer can replicate.</p>
+        <h3>Time-Spent Indicator</h3>
+        <p>A persistent, floating badge showing time spent in-session. It cannot be dismissed — only repositioned. It shifts from grey to orange to red as usage increases, using colour as a pre-attentive signal that doesn't require the user to consciously seek out the information.</p>
+        <h3>Greyscale Mode</h3>
+        <p>Instagram's visual appeal is a significant part of its retention mechanism. Gradually desaturating the interface reduces stimulation without removing content — a softer intervention than a hard time limit.</p>
+        <figure class="phones single">
+          <img src="../assets/img/brainrot/greyscale-feed.png" width="600" height="1300" loading="lazy" alt="Instagram feed in greyscale mode.">
+        </figure>
+        <h3>Content Filter</h3>
+        <p>Users can choose which content types are visible (Posts, Reels, Stories) and filter by category (political content, sensitive material, etc.). Giving users genuine control over their feed is both ethically correct and practically effective at reducing passive, algorithmically-driven consumption.</p>
+        <figure class="phones">
+          <img src="../assets/img/brainrot/content-prefs-1.png" width="600" height="1300" loading="lazy" alt="Content preferences: choosing visible content types.">
+          <img src="../assets/img/brainrot/content-prefs-2.png" width="600" height="1300" loading="lazy" alt="Content preferences: filtering by category.">
+        </figure>
+        <h3>"I'm Quitting" Mode</h3>
+        <p>A structured exit flow for users who want to take a break. Users set a duration, choose whether their content remains visible, and are required to confirm their intent. Re-entry requires completing a small real-world task — a deliberate moment of friction before re-engagement.</p>
+        <figure class="phones">
+          <img src="../assets/img/brainrot/quitting-menu.png" width="600" height="1300" loading="lazy" alt="I'm quitting menu: setting a break duration and content visibility.">
+          <img src="../assets/img/brainrot/re-entering.png" width="600" height="1300" loading="lazy" alt="Re-entering the app after completing a real-world task.">
+        </figure>
+        <h3>Removed: pull-to-refresh, "is typing" indicator</h3>
+        <p>Some interventions are subtractive. Removing pull-to-refresh eliminates the slot machine mechanic entirely. Removing the "is typing" indicator reduces the social pressure to respond immediately.</p>
+      </section>
+
+      <section id="outcome">
+        <p class="case-label">05 / Outcome</p>
+        <h2>Outcome</h2>
+        <p class="callout" style="padding:0">The project was awarded 30/30.</p>
+        <p>More meaningfully, the process demonstrated something I find genuinely important: that psychological knowledge is not just useful context for UX work — it is a precision tool. Understanding why a design pattern works on a neurological level allows you to target interventions with far more accuracy than aesthetic intuition alone.</p>
+      </section>
+
+      <section id="reflection">
+        <p class="case-label">06 / Reflection</p>
+        <h2>Reflection</h2>
+        <p>What worked: Anchoring every design decision in a specific, named psychological mechanism gave the project unusual coherence. The features didn't feel like a wishlist — they felt like a diagnosis followed by a treatment plan.</p>
+        <p>What I'd explore further: We didn't test any of these features with real users. The critical next step would be a series of A/B tests or think-aloud sessions to understand which interventions actually shift behaviour versus which ones users learn to ignore. Awareness features are particularly susceptible to habituation — the Mirror might be powerful the first time and invisible by week two.</p>
+        <p>The bigger question this project raised for me: At what point does ethical design become paternalistic? Every feature we designed assumes the user wants to use Instagram less. That's not always true. The most interesting design challenge wasn't the features themselves — it was figuring out how to offer genuine control without imposing a particular idea of what "healthy" use looks like.</p>
+      </section>
+
+      <section id="tools">
+        <p class="case-label">07 / Tools &amp; skills</p>
+        <h2>Tools &amp; skills</h2>
+        <p>Tools: Figma (UI review), behavioural psychology literature, nudge theory framework</p>
+        <p>Skills demonstrated: behavioral analysis, design pattern critique, ethical design, feature ideation</p>
+      </section>
+    </article>
+
+    <nav class="case-next" aria-label="More case studies">
+      <a href="vika-namaste.html">← Vika Namaste</a>
+      <a href="cicerone.html">Next: Cicerone →</a>
+    </nav>
+  </main>
+
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-left">
+        <p class="footer-title">Let's design with evidence.</p>
+        <p>Applying psychology, cognitive science, and rigorous usability standards to build systems people trust.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:ZhigalinaTasha@gmail.com">ZhigalinaTasha@gmail.com</a>
+          <a href="tel:+14158903412">+1 (415) 890-3412</a>
+        </div>
+        <div class="footer-col">
+          <h3>Networks</h3>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="#" target="_blank" rel="noopener">ReadCV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/case.js"></script>
+</body>
+</html>

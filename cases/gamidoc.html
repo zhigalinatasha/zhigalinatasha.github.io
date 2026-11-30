@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GamiDoc — Case study · Nataliya Zhigalina</title>
+  <meta name="description" content="GamiDoc: a guided workflow for gamification design. UX research and product design thesis project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner container">
+      <a class="logo" href="../index.html">
+        <span class="logo-name">Nataliya Zhigalina</span>
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span class="logo-sub">PORTFOLIO &amp; PROJECTS</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case" style="--accent:#77609b; --accent-soft:#ede8f3; --accent-line:#d5cbe3;">
+    <aside class="case-nav" aria-label="On this page">
+      <div>
+        <p class="kicker">GAMIFICATION DESIGN / THESIS PROJECT</p>
+        <p class="title">On this page</p>
+      </div>
+      <hr>
+      <ol>
+        <li><a href="#overview" class="active"><span>00</span>Overview</a></li>
+        <li><a href="#context"><span>01</span>The Context</a></li>
+        <li><a href="#challenge"><span>02</span>The Challenge</a></li>
+        <li><a href="#process"><span>03</span>Design Process</a></li>
+        <li><a href="#research"><span>04</span>Research</a></li>
+        <li><a href="#findings"><span>05</span>Key Findings</a></li>
+        <li><a href="#ai"><span>06</span>AI Features</a></li>
+        <li><a href="#changes"><span>07</span>Early Changes</a></li>
+        <li><a href="#next"><span>08</span>Next Steps</a></li>
+        <li><a href="#tools"><span>09</span>Tools &amp; skills</a></li>
+      </ol>
+      <p class="hint">Select a section to jump to its content.</p>
+    </aside>
+
+    <article class="case-body">
+      <section id="overview">
+        <p class="case-label">GamiDoc / UX research &amp; product design</p>
+        <h1 class="case-title">GamiDoc — Guided Workflow for Gamification Design</h1>
+        <div class="facts">
+          <p><b>Context:</b> University of Trento &amp; Fondazione Bruno Kessler (FBK)</p>
+          <p><b>Type:</b> Thesis project · Ongoing — research completed, redesign in progress</p>
+          <p><b>My role:</b> UX Researcher · UX/UI Designer</p>
+          <p><b>Methods:</b> Literature review · Card sorting · Think-aloud sessions · Thematic analysis (LLM-assisted)</p>
+          <p><b>Participants:</b> 11 game designers, from a few months to several years of experience</p>
+          <p><b>Deliverables:</b> New framework flow and content · Hi-Fi Figma prototype with a custom design system · System requirements document</p>
+        </div>
+      </section>
+
+      <figure class="case-figure">
+        <img src="../assets/img/gamidoc/home.png" width="1376" height="1250" alt="GamiDoc home screen: start a project, design or evaluate a gamified system, and explore resources.">
+      </figure>
+
+      <section id="context">
+        <p class="case-label">01 / Context</p>
+        <h2>The Context</h2>
+        <p>Gamification often fails when it is designed ad hoc: points, badges and leaderboards are added without considering users or context, an approach sometimes called "pointsification". GamiDoc is a web platform that guides game designers and developers through every step of designing a gameful system. It aims to close the gap between gamification theory and practice, helping users create and evaluate their projects.</p>
+        <p>For my thesis, I am working on GamiDoc's core feature, the Gamification Design Framework, which walks users through all the stages of the game design process and helps them create game design documentation that is sufficient, clear and easy to follow.</p>
+        <p>Earlier iterations had validated the framework's structure: designers preferred its block-based layout to the older linear model. However, the content inside it was still preliminary, with unclear guidance, poor design and weak usability.</p>
+      </section>
+
+      <section id="challenge">
+        <p class="case-label">02 / The Challenge</p>
+        <h2>The Challenge</h2>
+        <blockquote class="callout">How can I turn a complex theoretical framework into a workflow that a designer, including a beginner, can actually complete without feeling lost?</blockquote>
+        <p>As someone who isn't a game designer, I found this truly challenging. My task was to design a new flow, content and logic for the framework, build a high-fidelity prototype, and test it. I had to dig deep into the theory of game design and present my work to game design experts.</p>
+      </section>
+
+      <section id="process">
+        <p class="case-label">03 / Design Process</p>
+        <h2>Design Process</h2>
+        <h3>From two models to one sequence</h3>
+        <p>I combined two existing models: the gamification design model from Bassanelli's doctoral work and the re-elaborated framework from the previous GamiDoc iteration. The latter lacked guidance and its steps did not follow a clear order. I rebuilt the flow to be transparent, sequential and not overloaded, moving from general to specific: it starts with Context (domain) and ends with Technical Requirements.</p>
+        <p class="callout">Context → Experience Timeline → Personalization &amp; Dynamics → Gameful Core → Feedback → Technical Requirements</p>
+        <h3>Designing for different ways of working</h3>
+        <p>Designers do not all start in the same place: some begin with mechanics and core loops, others with personalization. Domain, however, is usually the easiest thing to define at the very beginning. So the next version lets users choose which branch to continue with after Context.</p>
+        <h3>Where The Spark came from</h3>
+        <p>To support these different ways of working, I added The Spark, an optional AI-based free-text initial step. If the user fills it in, the tool pre-fills the future sections and recommends the branch the user has already developed most. Still, the user makes the final decision. If The Spark is skipped, the flow stays linear.</p>
+        <p>This optional step also shortens the time needed to fill in the framework. Although the prototype used at the current research stage had no working AI implementation, participants reacted positively to the idea of The Spark itself. Branching was not possible in the prototype, so only the linear flow was tested.</p>
+        <h3>Content</h3>
+        <p>The fields and criteria draw on existing game design documents and established categories and taxonomies, such as Toda's taxonomy and the Hexad user types. Claude and Elicit proposed candidate categories and criteria within the framework, and together with my supervisor — a game design expert and creator of the initial model — I selected the strongest options.</p>
+        <h3>Prototyping and handoff</h3>
+        <p>I drafted the first interface mockups with Claude, then built the high-fidelity functional prototypes in Figma myself, including a custom design system and interactions. I also wrote the system requirements document used by the GamiDoc developers.</p>
+      </section>
+
+      <section id="research">
+        <p class="case-label">04 / Research</p>
+        <h2>Research: Structure and Procedure</h2>
+        <p>Before investing in a full interactive build, I wanted to know two things: is the content relevant and sufficient, and does the sequence of sections make sense to the people who would use it? I designed a two-stage formative study with game designers of different seniority, from a few months to several years of experience.</p>
+        <h3>Card sorting — 5 participants, FigJam, unmoderated</h3>
+        <p>About 40 cards represented proposed fields. Participants sorted them into Must-have / Nice-to-have / Not needed, then grouped the rest into the six proposed categories, free to rename, merge or add their own.</p>
+        <h3>Think-aloud sessions — 9 participants, partially interactive Figma prototype</h3>
+        <p>Sessions were exploratory rather than task-based: participants imagined documenting a serious game and spoke their thoughts aloud, followed by four short questions on step order, missing content, repetition and unclear terms.</p>
+        <h3>Analysis</h3>
+        <p>For card sorting, I counted how often each field was rated Must-have, Nice-to-have or Not needed, and which category it was placed in. For the think-aloud sessions, recordings were transcribed locally with whisper.cpp and deleted afterwards. I then coded the transcripts thematically myself, while an AI pipeline coded them in parallel as a second researcher, and I reviewed and compared both sets of codes. Given the small sample, I treated the results as qualitative design insights rather than statistics.</p>
+      </section>
+
+      <section id="findings">
+        <p class="case-label">05 / Findings</p>
+        <h2>Key Findings</h2>
+        <h3>What worked</h3>
+        <ul>
+          <li><strong>The flow.</strong> Despite suggestions to swap some sections, the general-to-specific logic starting with Context was clear to every participant. Domain was indeed the easiest place to begin.</li>
+          <li><strong>The Spark.</strong> The idea of describing a project freely and letting the tool pre-fill the rest received positive reactions.</li>
+          <li><strong>Toda's taxonomy for mechanics.</strong> Experienced designers were cautious at first, but later agreed it covers all possible mechanics.</li>
+        </ul>
+        <h3>What didn't</h3>
+        <ul>
+          <li><strong>Everything looked mandatory.</strong> In think-aloud sessions participants felt they had to fill in every field, even though the tool never blocked them. Card sorting backed this up: participants rated only about half of the fields as Must-have.</li>
+          <li><strong>Technical Requirements was too technical, especially for beginners.</strong> It needs simplification and supporting guidance.</li>
+          <li><strong>Dynamics was the most confusing subsection.</strong> People didn't understand its logic or content. It was the only step where negative comments made up the majority (56%), and it needs to be replaced entirely.</li>
+          <li><strong>Terminology.</strong> Many terms were unclear, and the tooltips didn't cover all the cases. Participants asked for an assistant to explain terms, rather than a chatbot as such.</li>
+          <li><strong>Beginners and experts need different things.</strong> Novices need more support and fewer fields, which points to a possible expertise-based version of the tool.</li>
+        </ul>
+        <h3>What card sorting showed</h3>
+        <p>Out of 207 placements, 55% were Must-have, 37% Nice-to-have and 8% Not needed — participants saw about half of the content as essential, not all of it. Eleven cards reached consensus as Must-have, led by Domain and Core loop (5 of 5). Nobody renamed, merged or added a category, so the six-step structure held, but only 67% of cards landed in the same step as in the prototype. Abstract names suffered most: Experience Timeline matched in only 34% of placements, while Feedback (100%) and Technical Requirements (91%) were almost unanimous.</p>
+      </section>
+
+      <section id="ai">
+        <p class="case-label">06 / AI Features</p>
+        <h2>Hypotheses for AI Features</h2>
+        <p>The prototype had no AI, yet participants asked for a helper to explain complex terms and reacted positively to The Spark. Some expected the tool to suggest risks itself. This echoes an earlier GamiDoc study, where an AI assistant was seen as a complementary on-demand guide. These are directions to test, not conclusions.</p>
+      </section>
+
+      <section id="changes">
+        <p class="case-label">07 / What changed</p>
+        <h2>Early Changes</h2>
+        <ul>
+          <li><strong>Made the required fields explicit.</strong> Some fields are now marked as optional, based on how participants prioritised them, and progress bars will be tied to required fields only.</li>
+          <li><strong>Adjusted the order.</strong> User types, Modality and Timing moved to Context — both studies placed them with the project's basics rather than in later steps.</li>
+          <li><strong>Simplified the language.</strong> I rewrote labels and descriptions in plainer terms, renamed ambiguous fields and merged near-duplicates: Updates became Content Updates and was marked optional; Relationship and Social anchors became Cooperation and Social belonging.</li>
+          <li><strong>Made re-onboarding visible.</strong> Re-onboarding is now optional and no longer hidden behind a toggle — everyone opened it anyway. Onboarding stays required, with a "No onboarding needed" option.</li>
+          <li><strong>Renamed Feedback &amp; Evaluation to Feedback.</strong> Evaluation is a separate GamiDoc branch, and the old name made participants look for it here.</li>
+          <li><strong>Added guidance.</strong> New tooltips explain the terms participants stumbled over most.</li>
+        </ul>
+        <p>The work on the project is still in progress, so the bigger changes — replacing Dynamics and simplifying Technical Requirements — are part of the redesign I'm still working on.</p>
+      </section>
+
+      <section id="next">
+        <p class="case-label">08 / Looking ahead</p>
+        <h2>Limitations &amp; Next Steps</h2>
+        <p>This was a small, directional study. Experts in this niche were hard to recruit, so most participants had under a year of experience and the results lean towards a beginner's view. The prototype had no working AI and no branching, so The Spark and the choice of path after Context are still untested. Priority reflects how many participants met a problem, not how severe it was.</p>
+        <p>Once the redesign is done, I will retest the new version, including branching and a working Spark; explore an expertise-based version, with lighter guidance for experts and more support for beginners; and test whether an on-demand assistant for terms helps more than tooltips alone.</p>
+      </section>
+
+      <section id="tools">
+        <p class="case-label">09 / Methods &amp; practice</p>
+        <h2>Tools &amp; skills</h2>
+        <p>Tools: Figma, FigJam, whisper.cpp, Claude, Elicit, LLM-assisted thematic analysis</p>
+        <p>Skills demonstrated: formative evaluation, qualitative synthesis, information architecture, interaction design, AI-assisted research and design</p>
+      </section>
+    </article>
+
+    <nav class="case-next" aria-label="More case studies">
+      <a href="../index.html#work">← All work</a>
+      <a href="vika-namaste.html">Next: Vika Namaste →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-left">
+        <p class="footer-title">Let's design with evidence.</p>
+        <p>Applying psychology, cognitive science, and rigorous usability standards to build systems people trust.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:ZhigalinaTasha@gmail.com">ZhigalinaTasha@gmail.com</a>
+          <a href="tel:+14158903412">+1 (415) 890-3412</a>
+        </div>
+        <div class="footer-col">
+          <h3>Networks</h3>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="#" target="_blank" rel="noopener">ReadCV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/case.js"></script>
+</body>
+</html>
