@@ -575,3 +575,9 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   position: fixed; left: 0; top: 0; z-index: 9999;
   pointer-events: none; will-change: transform, opacity;
 }
+.spark {
+  position: fixed; left: 0; top: 0; z-index: 9999;
+  height: 1.5px; border-radius: 1px;
+  transform-origin: 0 50%;
+  pointer-events: none; will-change: transform, opacity;
+}
