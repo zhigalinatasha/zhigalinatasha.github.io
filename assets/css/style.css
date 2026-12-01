@@ -401,7 +401,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   transition: transform .3s ease, box-shadow .3s ease;
 }
 .card:hover, .card:focus-visible { transform: translateY(-6px); filter: none; box-shadow: 0 14px 24px rgba(28, 28, 28, 0.1); }
-.card.img-left { grid-template-columns: 250px 300px; }
+.card.img-left { grid-template-columns: minmax(0, 1fr) 300px; }
 .card.img-left .card-img { order: -1; }
 .card .card-img { width: 100%; height: 100%; object-fit: cover; }
 .card-text { padding: 27px 24px 27px 27px; display: flex; flex-direction: column; min-width: 0; }
@@ -526,3 +526,32 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .cert-dialog::backdrop { background: rgba(28, 28, 28, 0.6); }
 .cert-dialog img { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; border-radius: 12px; }
 .cert-close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+
+/* Cards: exact Figma geometry (550 = 300 text + 250 image), never squeezed */
+.cards { grid-template-columns: repeat(2, 550px); justify-content: space-between; column-gap: 40px; }
+.card { grid-template-columns: 300px minmax(0, 1fr); height: 309px; min-height: 0; }
+.card.img-left { grid-template-columns: minmax(0, 1fr) 300px; }
+.card .card-img { min-height: 0; }
+.card-text { padding: 27px 28px 27px 27px; }
+.card-title { font-size: 43px; line-height: 53px; margin-top: 13px; }
+.card-sub { margin-top: 9px; }
+.card-desc { margin-top: 16px; }
+.c-brainrot .card-title { font-size: 36px; }
+@media (min-width: 901px) and (max-width: 1400px) { :root { --pad-x: 64px; } }
+@media (max-width: 1267px) { .cards { grid-template-columns: 550px; justify-content: center; } }
+@media (max-width: 600px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card, .card.img-left { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .card-title { font-size: 38px; line-height: 1.25; }
+}
+/* Hover tooltip for certificate buttons */
+.cert-open { position: relative; }
+.cert-open::after {
+  content: attr(data-tip);
+  position: absolute; left: 0; bottom: calc(100% + 6px);
+  padding: 5px 9px; border-radius: 6px;
+  background: var(--ink); color: #fff;
+  font-family: var(--sans); font-weight: 500; font-size: 12px; line-height: 1.2; white-space: nowrap;
+  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s;
+}
+.cert-open:hover::after, .cert-open:focus-visible::after { opacity: 1; transform: none; }
