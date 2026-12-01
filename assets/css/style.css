@@ -581,3 +581,46 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   transform-origin: 0 50%;
   pointer-events: none; will-change: transform, opacity;
 }
+
+/* ===== Dec 2026 round 3 ===== */
+/* 1) Card titles may run past the 245px text column, like the 254px title box in Figma */
+.card-title { white-space: nowrap; margin-left: -1px; margin-right: -12px; }
+
+/* 2) Hero subtitle in regular weight */
+.hero-lead { font-weight: 400; }
+
+/* 3) Larger breadcrumbs */
+.breadcrumbs { font-size: 15px; }
+.case-nav .title { margin-top: 0; }
+
+/* 4) Whole layout 10% smaller on desktop; hero text aligned with Selected Work and the cards */
+@media (min-width: 901px) {
+  .site-header, main, .site-footer { zoom: 0.9; }
+}
+.hero .inner { justify-content: space-between; gap: 64px; }
+@media (max-width: 1267px) { .cards { grid-template-columns: repeat(2, 550px); justify-content: space-between; } }
+@media (max-width: 1140px) { .cards { grid-template-columns: 550px; justify-content: center; } }
+
+/* 5) Photo beside the "Who I am" text */
+.teaser-inner { display: flex; align-items: center; justify-content: space-between; gap: 64px; }
+.teaser-photo {
+  width: 360px; height: 450px; flex-shrink: 0; object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid rgba(107, 127, 114, 0.35);
+  box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 900px) {
+  .teaser-inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .teaser-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+}
+/* One content width for every section, like the 1440 Figma frame */
+.container { max-width: 1440px; margin-inline: auto; }
+.cards { max-width: none; margin-inline: 0; }
+.footer-top { max-width: 1280px; margin-inline: auto; }
+@media (max-width: 600px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card, .card.img-left { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .card-title { white-space: normal; margin-right: 0; }
+}
+@media (min-width: 601px) and (max-width: 1140px) { .cards { justify-content: start; } }
+.case { max-width: 1440px; margin-inline: auto; }
