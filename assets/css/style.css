@@ -555,3 +555,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s;
 }
 .cert-open:hover::after, .cert-open:focus-visible::after { opacity: 1; transform: none; }
+
+
+/* ===== Star cursor (mouse/trackpad only) ===== */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M14%202.5l3.2%207%207.6.8-5.7%205.1%201.6%207.5L14%2019l-6.7%203.9%201.6-7.5-5.7-5.1%207.6-.8z%22%20fill%3D%22%23f2c94c%22%20stroke%3D%22%231c1c1c%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 14 14, auto; }
+  a, button, [role="button"], label, summary, .card { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M14%202.5l3.2%207%207.6.8-5.7%205.1%201.6%207.5L14%2019l-6.7%203.9%201.6-7.5-5.7-5.1%207.6-.8z%22%20fill%3D%22%23e0a92e%22%20stroke%3D%22%231c1c1c%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 14 14, pointer; }
+}
+.sparkle {
+  position: fixed; left: 0; top: 0; z-index: 9999;
+  pointer-events: none; will-change: transform, opacity;
+}
