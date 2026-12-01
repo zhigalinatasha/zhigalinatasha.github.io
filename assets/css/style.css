@@ -496,3 +496,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 @media (max-width: 600px) {
   .card .card-img { height: 300px; object-position: center top; }
 }
+.j-heading-gap { margin-top: 48px; }
+.achv-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.achv-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; border-top: 1px solid var(--line); padding-block: 14px; }
+.achv-list .j-org { grid-column: 2; margin-top: 0; }
+.achv-list .j-role { font-size: 18px; }
