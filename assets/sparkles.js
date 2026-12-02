@@ -1,74 +1,70 @@
-// Gentle "magic dust" on click: a soft ring of light blooms from the cursor
-// while blurred glowing motes and a few tiny stars float upward, sway and
-// melt away. Skipped on touch-only devices and for reduced motion.
+// "Magic wand" click effect: a short arc of glitter appears from the cursor
+// one sparkle after another, like the trail left by a wand's swish. Each
+// sparkle twinkles, then slowly drifts down and fades. White, silver and gold.
+// Skipped on touch-only devices and for visitors who prefer reduced motion.
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!Element.prototype.animate) return;
 
-  // white, silver and gold
-  var colors = ['255, 255, 255', '250, 247, 238', '232, 234, 240', '214, 219, 228', '255, 234, 176', '244, 210, 120', '232, 190, 92'];
-  function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
+  var colors = ['#ffffff', '#fff8e6', '#e6e8ee', '#cfd3db', '#ffe9a8', '#f5d27a', '#e8bd5a'];
+  var GLOW = 'rgba(240, 200, 110, 0.9)';
+  var STAR = 'M5 0C5.4 3.2 6.8 4.6 10 5 6.8 5.4 5.4 6.8 5 10 4.6 6.8 3.2 5.4 0 5 3.2 4.6 4.6 3.2 5 0z';
   function rand(a, b) { return a + Math.random() * (b - a); }
-  function add(el) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); return el; }
-  var SOFT = 'cubic-bezier(.22,.61,.36,1)';
+  function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
 
-  function ring(x, y) {
-    var el = add(document.createElement('span'));
-    el.className = 'magic-ring';
-    el.animate([
-      { transform: 'translate(' + (x - 40) + 'px,' + (y - 40) + 'px) scale(0.15)', opacity: 0.7 },
-      { transform: 'translate(' + (x - 40) + 'px,' + (y - 40) + 'px) scale(1.3)', opacity: 0 }
-    ], { duration: 900, easing: SOFT }).onfinish = function () { el.remove(); };
-  }
+  function glint(x, y, delay, big) {
+    var size = big ? rand(9, 14) : rand(4, 8);
+    var c = pick();
+    var el;
+    if (big) {
+      el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 10 10');
+      el.setAttribute('width', size);
+      el.setAttribute('height', size);
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', STAR);
+      p.setAttribute('fill', c);
+      el.appendChild(p);
+      el.setAttribute('class', 'sparkle');
+      el.style.filter = 'drop-shadow(0 0 2px ' + GLOW + ') drop-shadow(0 0 5px rgba(255, 236, 190, 0.7))';
+    } else {
+      el = document.createElement('span');
+      el.className = 'wand-dot';
+      el.style.width = el.style.height = size + 'px';
+      el.style.background = 'radial-gradient(circle, #fff 0%, ' + c + ' 45%, rgba(255,255,255,0) 72%)';
+      el.style.boxShadow = '0 0 ' + size + 'px ' + (size / 3) + 'px rgba(245, 215, 140, 0.55)';
+    }
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
 
-  function mote(x, y) {
-    var c = pick(), size = rand(5, 11);
-    var el = add(document.createElement('span'));
-    el.className = 'magic-mote';
-    el.style.width = el.style.height = size + 'px';
-    el.style.background = 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(' + c + ',0.9) 45%, rgba(' + c + ',0) 72%)';
-    el.style.boxShadow = '0 0 ' + (size * 1.6) + 'px ' + (size * 0.4) + 'px rgba(' + c + ',0.75)';
-    var a = rand(0, Math.PI * 2), r = rand(6, 26);
     var x0 = x - size / 2, y0 = y - size / 2;
-    var x1 = x0 + Math.cos(a) * r, y1 = y0 + Math.sin(a) * r * 0.6;
-    var rise = rand(45, 95), sway = rand(-18, 18);
-    el.animate([
-      { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(0.3)', opacity: 0 },
-      { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(1)', opacity: 1, offset: 0.18 },
-      { transform: 'translate(' + (x1 + sway) + 'px,' + (y1 - rise * 0.55) + 'px) scale(0.9)', opacity: 0.85, offset: 0.55 },
-      { transform: 'translate(' + (x1 - sway * 0.5) + 'px,' + (y1 - rise) + 'px) scale(0.5)', opacity: 0 }
-    ], { duration: rand(1300, 2000), easing: SOFT }).onfinish = function () { el.remove(); };
-  }
-
-  function star(x, y) {
-    var c = pick(), size = rand(8, 12);
-    var el = add(document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
-    el.setAttribute('viewBox', '0 0 10 10');
-    el.setAttribute('width', size);
-    el.setAttribute('height', size);
-    el.setAttribute('class', 'sparkle');
-    el.style.filter = 'drop-shadow(0 0 3px rgba(' + c + ',0.9))';
-    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', 'M5 0C5.4 3.2 6.8 4.6 10 5 6.8 5.4 5.4 6.8 5 10 4.6 6.8 3.2 5.4 0 5 3.2 4.6 4.6 3.2 5 0z');
-    p.setAttribute('fill', 'rgb(' + c + ')');
-    el.appendChild(p);
-    var a = rand(0, Math.PI * 2), r = rand(14, 34);
-    var x0 = x - size / 2 + Math.cos(a) * r, y0 = y - size / 2 + Math.sin(a) * r * 0.7;
-    var rise = rand(25, 55), spin = rand(-50, 50);
+    var fall = rand(28, 60), drift = rand(-10, 10), spin = big ? rand(-40, 40) : 0;
+    var dur = rand(1200, 1800);
     el.animate([
       { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(0) rotate(0deg)', opacity: 0 },
-      { transform: 'translate(' + x0 + 'px,' + (y0 - rise * 0.3) + 'px) scale(1) rotate(' + spin / 2 + 'deg)', opacity: 1, offset: 0.3 },
-      { transform: 'translate(' + x0 + 'px,' + (y0 - rise * 0.6) + 'px) scale(0.7) rotate(' + spin * 0.7 + 'deg)', opacity: 0.6, offset: 0.6 },
-      { transform: 'translate(' + x0 + 'px,' + (y0 - rise) + 'px) scale(0) rotate(' + spin + 'deg)', opacity: 0 }
-    ], { duration: rand(1200, 1700), easing: SOFT }).onfinish = function () { el.remove(); };
+      { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1.15) rotate(' + spin * 0.2 + 'deg)', opacity: 1, offset: 0.12 },
+      { transform: 'translate(' + (x0 + drift * 0.3) + 'px,' + (y0 + fall * 0.25) + 'px) scale(0.75) rotate(' + spin * 0.45 + 'deg)', opacity: 0.8, offset: 0.35 },
+      { transform: 'translate(' + (x0 + drift * 0.6) + 'px,' + (y0 + fall * 0.55) + 'px) scale(1) rotate(' + spin * 0.7 + 'deg)', opacity: 0.95, offset: 0.6 },
+      { transform: 'translate(' + (x0 + drift) + 'px,' + (y0 + fall) + 'px) scale(0.2) rotate(' + spin + 'deg)', opacity: 0 }
+    ], { duration: dur, delay: delay, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'backwards' }).onfinish = function () { el.remove(); };
   }
 
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     var x = e.clientX, y = e.clientY;
-    ring(x, y);
-    for (var i = 0; i < 12; i++) mote(x, y);
-    for (var j = 0; j < 4; j++) star(x, y);
+    // a gentle arc trailing away from the cursor, like the end of a swish
+    var dir = Math.random() < 0.5 ? -1 : 1;
+    var len = rand(70, 105), lift = rand(18, 32);
+    var steps = 14;
+    for (var i = 0; i < steps; i++) {
+      var t = i / (steps - 1);
+      var px = x + dir * len * t;
+      var py = y - Math.sin(t * Math.PI) * lift + t * 12;
+      var spread = 4 + t * 10;
+      glint(px + rand(-spread, spread), py + rand(-spread, spread), t * 220, i % 3 === 0);
+      if (i % 2 === 0) glint(px + rand(-spread, spread), py + rand(-spread, spread), t * 220 + 60, false);
+    }
+    glint(x, y, 0, true);
   });
 })();
