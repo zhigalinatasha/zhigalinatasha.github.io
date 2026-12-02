@@ -655,3 +655,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .mosaic.js-masonry .tile img { height: 100%; object-fit: cover; }
 .mosaic.js-masonry .tile-carousel .carousel-frame { aspect-ratio: auto; height: 100%; }
 @media (max-width: 900px) { .mosaic.js-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; } .mosaic.js-masonry .tile { margin-bottom: 10px; } }
+
+/* Journey: both columns end on one line; publications run full width below */
+.journey-grid > div:last-child { display: flex; flex-direction: column; }
+.journey-grid .edu-list { flex: 1; }
+.journey-grid .edu-card { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.pubs { margin-top: 56px; }
+.achv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
+.achv-grid li { border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) { .achv-grid { grid-template-columns: minmax(0, 1fr); } .pubs { margin-top: 40px; } }
+.achv-grid li { border-bottom: 0; align-content: start; }
+.achv-grid { border-bottom: 1px solid var(--line); }
