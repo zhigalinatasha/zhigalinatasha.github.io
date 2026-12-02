@@ -668,3 +668,12 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .achv-grid { border-bottom: 1px solid var(--line); }
 .block-title-sm { font-size: 28px; }
 @media (max-width: 900px) { .block-title-sm { font-size: 24px; } }
+
+/* Hobby captions appear only on hover, keyboard focus or tap */
+.mosaic .tile figcaption { opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.mosaic .tile:hover figcaption,
+.mosaic .tile:focus figcaption,
+.mosaic .tile:focus-within figcaption { opacity: 1; transform: none; }
+.mosaic .tile:focus { outline: none; }
+.mosaic .tile:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .mosaic .tile figcaption { transition: none; transform: none; } }
