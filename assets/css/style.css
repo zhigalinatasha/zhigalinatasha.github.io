@@ -677,3 +677,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .mosaic .tile:focus { outline: none; }
 .mosaic .tile:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .mosaic .tile figcaption { transition: none; transform: none; } }
+
+/* Hobby captions styled like the "View certificate" tooltip */
+.mosaic .tile figcaption {
+  left: 12px; right: auto; bottom: 12px;
+  width: max-content; max-width: calc(100% - 24px);
+  padding: 5px 9px; border-radius: 6px;
+  background: var(--ink); color: #fff;
+  backdrop-filter: none;
+  font-family: var(--sans); font-weight: 500; font-size: 12px; line-height: 1.2;
+  transform: translateY(4px); transition: opacity .15s, transform .15s;
+}
