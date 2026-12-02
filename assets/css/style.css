@@ -703,3 +703,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   filter: blur(1.5px);
 }
 .magic-ring { background: radial-gradient(circle, rgba(255, 244, 214, 0) 36%, rgba(246, 210, 130, 0.7) 54%, rgba(214, 190, 255, 0.5) 63%, rgba(255, 255, 255, 0) 74%); }
+/* Magic click ring: white and gold only */
+.magic-ring { background: radial-gradient(circle, rgba(255, 250, 235, 0) 36%, rgba(240, 200, 110, 0.65) 54%, rgba(220, 224, 232, 0.55) 63%, rgba(255, 255, 255, 0) 74%); }
+
+/* Selected Work cards ~5% larger on wide screens so they fill the row (gap 40px) */
+
+/* Two-column cards fill the row; JS scales each card (zoom) so the
+   Figma proportions stay exact and the centre gap stays 40px */
+@media (min-width: 1141px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; justify-content: stretch; }
+  .card { zoom: var(--card-zoom, 1); }
+}

@@ -6,8 +6,8 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!Element.prototype.animate) return;
 
-  // warm pastel palette: cream, honey, blush, lilac, pearl
-  var colors = ['255, 247, 224', '255, 226, 160', '255, 205, 222', '226, 212, 255', '255, 255, 255', '246, 230, 180'];
+  // white, silver and gold
+  var colors = ['255, 255, 255', '250, 247, 238', '232, 234, 240', '214, 219, 228', '255, 234, 176', '244, 210, 120', '232, 190, 92'];
   function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function add(el) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); return el; }

@@ -66,3 +66,18 @@
   var raf;
   window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
 })();
+
+// Scale Selected Work cards so two of them (plus a 40px gap) fill the row.
+(function () {
+  var cards = document.querySelector('.cards');
+  if (!cards) return;
+  var DESIGN = 550, GAP = 40;
+  function fit() {
+    if (!window.matchMedia('(min-width: 1141px)').matches) { cards.style.removeProperty('--card-zoom'); return; }
+    var z = ((cards.clientWidth - GAP) / 2) / DESIGN;
+    cards.style.setProperty('--card-zoom', Math.max(1, Math.min(1.2, z)).toFixed(4));
+  }
+  fit();
+  var raf;
+  window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+})();
