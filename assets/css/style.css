@@ -624,3 +624,15 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 @media (min-width: 601px) and (max-width: 1140px) { .cards { justify-content: start; } }
 .case { max-width: 1440px; margin-inline: auto; }
+
+/* Breadcrumbs sit in the text column, right above the case title */
+.case-body .breadcrumbs { grid-column: auto; padding-top: 0; margin-bottom: 6px; }
+.case-body section:first-child { padding-top: 40px; }
+.case-nav { margin-top: 40px; }
+@media (max-width: 1000px) { .case-body section:first-child { padding-top: 24px; } }
+
+/* Hobbies: masonry columns, every photo keeps its own proportions (no holes, no cropping) */
+.mosaic { display: block; column-count: 4; column-gap: 16px; }
+.mosaic .tile { break-inside: avoid; margin: 0 0 16px; display: block; }
+.mosaic .tile img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) { .mosaic { column-count: 2; column-gap: 10px; } .mosaic .tile { margin-bottom: 10px; } }
