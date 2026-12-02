@@ -688,3 +688,5 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   font-family: var(--sans); font-weight: 500; font-size: 12px; line-height: 1.2;
   transform: translateY(4px); transition: opacity .15s, transform .15s;
 }
+/* Light caption pill */
+.mosaic .tile figcaption { background: rgba(255, 255, 255, 0.94); color: var(--ink); box-shadow: 0 2px 8px rgba(28, 28, 28, 0.18); }
