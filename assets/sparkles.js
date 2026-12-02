@@ -24,7 +24,7 @@
     el.setAttribute('viewBox', '0 0 10 10');
     el.setAttribute('width', size);
     el.setAttribute('height', size);
-    el.setAttribute('class', 'sparkle');
+    el.setAttribute('class', 'stardust');
     el.setAttribute('aria-hidden', 'true');
     el.style.filter = HALO;
     var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -45,9 +45,21 @@
     return f;
   }
 
+  // Page-sized layer: stars are placed in page coordinates so they scroll
+  // together with the content; overflow is clipped so they never extend the page.
+  var layer = document.createElement('div');
+  layer.className = 'stardust-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  function sizeLayer() { layer.style.height = document.documentElement.scrollHeight + 'px'; }
+  sizeLayer();
+  window.addEventListener('load', sizeLayer);
+  window.addEventListener('resize', sizeLayer);
+  if ('ResizeObserver' in window) new ResizeObserver(sizeLayer).observe(document.body);
+
   function play(el, frames, opts) {
     live++;
-    document.body.appendChild(el);
+    layer.appendChild(el);
     var a = el.animate(frames, opts);
     a.onfinish = a.oncancel = function () { el.remove(); live--; };
   }
@@ -67,19 +79,37 @@
     }
   }
 
-  var px = null, py = null, acc = 0;
+  // Last known cursor position in viewport coordinates
+  var cx = null, cy = null, px = null, py = null, acc = 0, lastScroll = window.scrollY;
+
+  function spawnAlong(dist, x, y) {
+    acc += dist;
+    while (acc >= TRAIL_STEP && live < MAX_LIVE) { trailStar(x, y); acc -= TRAIL_STEP; }
+    if (acc > TRAIL_STEP * 4) acc = 0;
+  }
+
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    if (px === null) { px = e.clientX; py = e.clientY; return; }
-    acc += Math.hypot(e.clientX - px, e.clientY - py);
-    while (acc >= TRAIL_STEP && live < MAX_LIVE) { trailStar(e.clientX, e.clientY); acc -= TRAIL_STEP; }
-    if (acc > TRAIL_STEP * 4) acc = 0;
-    px = e.clientX; py = e.clientY;
+    cx = e.clientX; cy = e.clientY;
+    var x = e.pageX, y = e.pageY;
+    if (px === null) { px = x; py = y; return; }
+    spawnAlong(Math.hypot(x - px, y - py), x, y);
+    px = x; py = y;
   });
-  document.addEventListener('pointerleave', function () { px = py = null; });
+  document.documentElement.addEventListener('pointerleave', function () { cx = cy = px = py = null; });
+
+  // Scrolling moves the page under a still cursor: leave stars along that path too
+  window.addEventListener('scroll', function () {
+    var sy = window.scrollY, d = Math.abs(sy - lastScroll);
+    lastScroll = sy;
+    if (cx === null) return;
+    var x = cx + window.scrollX, y = cy + sy;
+    spawnAlong(d, x, y);
+    px = x; py = y;
+  }, { passive: true });
 
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    clickStars(e.clientX, e.clientY);
+    clickStars(e.pageX, e.pageY);
   });
 })();
