@@ -666,3 +666,5 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 @media (max-width: 900px) { .achv-grid { grid-template-columns: minmax(0, 1fr); } .pubs { margin-top: 40px; } }
 .achv-grid li { border-bottom: 0; align-content: start; }
 .achv-grid { border-bottom: 1px solid var(--line); }
+.block-title-sm { font-size: 28px; }
+@media (max-width: 900px) { .block-title-sm { font-size: 24px; } }
