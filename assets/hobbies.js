@@ -27,3 +27,33 @@
     });
   });
 })();
+
+// Masonry grid: landscape tiles span two columns; each tile's row span is
+// computed from its photo's proportions so nothing is cropped and gaps are
+// filled densely. Without this script the CSS column layout is used.
+(function () {
+  var grid = document.querySelector('.mosaic');
+  if (!grid) return;
+  var ROW = 4;
+  function ratio(tile) {
+    if (tile.classList.contains('tile-carousel')) return 2 / 3;
+    var img = tile.querySelector('img');
+    return (+img.getAttribute('height')) / (+img.getAttribute('width'));
+  }
+  function layout() {
+    grid.classList.add('js-masonry');
+    var cs = getComputedStyle(grid);
+    var cols = cs.gridTemplateColumns.split(' ').length;
+    var gap = parseFloat(cs.columnGap) || 16;
+    var colW = (grid.clientWidth - gap * (cols - 1)) / cols;
+    grid.querySelectorAll('.tile').forEach(function (t) {
+      var span = t.classList.contains('wide') ? Math.min(2, cols) : 1;
+      var w = colW * span + gap * (span - 1);
+      t.style.gridColumn = 'span ' + span;
+      t.style.gridRowEnd = 'span ' + Math.round((w * ratio(t) + gap) / ROW);
+    });
+  }
+  layout();
+  var raf;
+  window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
+})();
