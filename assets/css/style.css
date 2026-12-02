@@ -696,3 +696,4 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .card { zoom: var(--card-zoom, 1); }
 }
 .wand-dot { position: fixed; left: 0; top: 0; z-index: 9999; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
+.ember { position: fixed; left: 0; top: 0; z-index: 9999; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
