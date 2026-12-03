@@ -718,3 +718,40 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .journey-grid .edu-list { flex: 1; }
   .journey-grid .edu-card { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 }
+
+/* Skills groups in the Journey block */
+.skills-sub { font-size: 12px; font-weight: 600; color: var(--sage); margin-top: 16px; letter-spacing: 0.02em; }
+.skills-sub + .tags { margin-top: 8px; }
+
+/* Links inside running text that look like text until hovered */
+.quiet-link { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+.quiet-link:hover, .quiet-link:focus-visible { background-size: 100% 1px; color: var(--ink); }
+
+/* Photo inside a case study, with a hover caption like the hobby tiles */
+.case-photo { position: relative; margin: 8px 0; width: min(100%, 440px); align-self: center; border-radius: 16px; overflow: hidden; box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.2); border: 1px solid rgba(107, 127, 114, 0.35); }
+.case-photo img { display: block; width: 100%; height: auto; }
+.case-photo figcaption {
+  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
+  padding: 5px 9px; border-radius: 6px; background: var(--ink); color: #fff;
+  font-size: 12px; font-weight: 500; line-height: 1.2;
+  opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.case-photo:hover figcaption, .case-photo:focus figcaption { opacity: 1; transform: none; }
+.case-photo:focus { outline: none; }
+.case-photo:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+/* Additional material list */
+.case-body .materials { list-style: decimal; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+.case-body .materials li::before { content: none; }
+.case-body .materials a { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--ink); }
+.case-body .materials a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case-body .materials span { display: block; font-size: 13px; color: var(--muted); }
+
+/* Case pages: sidebar aligned with the header logo, a little larger */
+.case { padding-inline: var(--pad-x); grid-template-columns: 272px minmax(0, 688px); }
+.case-nav { padding: 0; background: transparent; }
+.case-nav .title { font-size: 26px; }
+.case-nav li a { font-size: 14px; height: 34px; }
+.case-nav li a span { font-size: 11px; width: 20px; }
+.case-nav .hint { font-size: 11px; }
+@media (max-width: 1000px) { .case { padding-inline: 24px; grid-template-columns: minmax(0, 1fr); } }
