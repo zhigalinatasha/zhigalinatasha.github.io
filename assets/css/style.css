@@ -782,3 +782,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .shot:focus { outline: none; }
 .shot:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 @media (max-width: 600px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Compact TELOS list: label column + text */
+.case-body .telos { display: grid; grid-template-columns: 120px minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+.case-body .telos dt, .case-body .telos dd { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.case-body .telos dt { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--ink); }
+.case-body .telos dd { font-size: 15px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 600px) {
+  .case-body .telos { grid-template-columns: minmax(0, 1fr); }
+  .case-body .telos dt { border-bottom: 0; padding-bottom: 2px; }
+  .case-body .telos dd { padding-top: 0; }
+}
