@@ -755,3 +755,15 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .case-nav li a span { font-size: 11px; width: 20px; }
 .case-nav .hint { font-size: 11px; }
 @media (max-width: 1000px) { .case { padding-inline: 24px; grid-template-columns: minmax(0, 1fr); } }
+
+/* Cicerone kiosk: device photo + two interface screens on one light panel */
+.kiosk-gallery { margin: 0; }
+.kiosk-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; align-items: center; padding: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.kiosk-row img { width: 100%; height: auto; display: block; }
+.kiosk-row img:not(.kiosk-photo) { border-radius: 6px; box-shadow: 0 4px 14px rgba(28, 28, 28, 0.12); }
+.kiosk-gallery figcaption { font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
+@media (max-width: 600px) { .kiosk-row { grid-template-columns: 1fr 1fr; padding: 12px; gap: 10px; } .kiosk-row .kiosk-photo { grid-column: 1 / -1; width: 70%; margin: 0 auto; } }
+/* Materials list without sub-captions */
+.case-body .materials { gap: 8px; }
+.case-body ul.feature-list { gap: 4px; margin-top: -6px; }
+.case-body ul.feature-list li { line-height: 1.5; }
