@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=28">
+  <link rel="stylesheet" href="../assets/css/style.css?v=29">
 </head>
 <body>
 
@@ -48,8 +48,7 @@
         <li><a href="#feasibility"><span>09</span>Feasibility</a></li>
         <li><a href="#outcome"><span>10</span>Outcome</a></li>
         <li><a href="#reflection"><span>11</span>Reflection</a></li>
-        <li><a href="#tools"><span>12</span>Tools &amp; skills</a></li>
-        <li><a href="#materials"><span>13</span>Materials</a></li>
+        <li><a href="#materials"><span>12</span>Materials</a></li>
       </ol>
       <p class="hint">Select a section to jump to its content.</p>
     </aside>
@@ -86,7 +85,7 @@
         <p class="case-label">02 / Reframing the problem</p>
         <h2>Discovery</h2>
         <p>During the first weeks of the semester, I found myself consistently getting lost inside our own department building in Rovereto. As an international student myself, I knew the feeling firsthand: the frustration of being late to class not because you left too late, but because the building simply didn't make sense. We were all perfectly capable people, and yet – the space was defeating us. That was the trigger.</p>
-        <p class="callout small" style="color:#63866f !important">If "average" users are disoriented, the building is effectively inaccessible for anyone with a disability.</p>
+        <p class="callout small">If "average" users are disoriented, the building is effectively inaccessible for anyone with a disability.</p>
         <p>This reframe, from "disability problem" to "design mismatch problem", became the foundation of the entire project. It's a principle borrowed from inclusive design: disability is not a property of a person, but of the relationship between a person and their environment.</p>
         <h3>Literature review</h3>
         <p>I led the secondary research phase, surveying existing indoor navigation solutions (MapsPeople, Pointr, Lazarillo, NaviLens) and identifying a consistent pattern: most systems either require expensive custom infrastructure, depend on crowdsourced data that quickly becomes outdated, or address only one type of impairment.</p>
@@ -98,11 +97,17 @@
         <h2>Research</h2>
         <h3>Qualitative insights</h3>
         <p>Rather than relying solely on literature, I sought direct input from people who navigate these environments every day. A conversation with a blind friend — one we'd initially planned as a short interview — ended up being one of the most valuable research sessions of the project. The specific friction points he described (temporary obstacles like moved furniture or construction barriers, the absence of any audio cue when entering a new floor) shaped key features that no desk research had surfaced.</p>
-        <p class="callout" style="padding:0; line-height:1.2">Key insight: real-time obstacle awareness matters more than perfect routing. Not the layout itself, but the unpredictability of indoor environments is the core problem.</p>
-        <figure class="case-visual">
-          <img src="../assets/img/cicerone/ar-guidance.png" width="1376" height="1214" loading="lazy" alt="AR guidance in context: journey view and detailed view with an obstacle warning.">
-          <figcaption>Design response: AR guidance and an obstacle warning address the need for real-time awareness.</figcaption>
-        </figure>
+        <p class="callout">Key insight: real-time obstacle awareness matters more than perfect routing. Not the layout itself, but the unpredictability of indoor environments is the core problem.</p>
+        <div class="phone-row phone-row-2">
+            <figure class="shot phone-shot" tabindex="0">
+              <img src="../assets/img/cicerone/ar-journey.jpg" width="560" height="1214" loading="lazy" alt="AR navigation: blue arrows and a dotted path over the camera view, with the floor map below">
+              <figcaption>AR navigation</figcaption>
+            </figure>
+            <figure class="shot phone-shot" tabindex="0">
+              <img src="../assets/img/cicerone/ar-detail.jpg" width="560" height="1214" loading="lazy" alt="AR navigation with an obstacle warning: Obstacle detected, exercise caution">
+              <figcaption>AR navigation</figcaption>
+            </figure>
+        </div>
       </section>
 
       <section id="personas">
@@ -137,10 +142,6 @@
         <p><strong>Default</strong> — Turn-by-turn guidance with real-time awareness of blocked zones and temporary obstacles.</p>
         <p><strong>Visually Impaired Mode</strong> — Minimal visual interface, maximised voice guidance, haptic alerts for turns and hazards. Integrates computer vision for real-time obstacle detection via the phone camera.</p>
         <p><strong>Mobility Impaired Mode</strong> — Routes built exclusively around ramps, wide corridors, and automatic doors. Automatically reroutes when an elevator is reported out of service.</p>
-        <figure class="case-visual">
-          <img src="../assets/img/cicerone/views-preferences.png" width="1376" height="1214" loading="lazy" alt="Accessible navigation views and profile preferences.">
-          <figcaption>Dedicated navigation views and profile preferences support different access needs.</figcaption>
-        </figure>
       </section>
       <section id="design">
         <p class="case-label">07 / Research into interfaces</p>
@@ -156,14 +157,20 @@
           <li>Profile settings.</li>
           <li>Adding social places and reporting issues.</li>
         </ul>
-        <figure class="case-visual">
-          <img src="../assets/img/cicerone/timetable-route.png" width="1376" height="1214" loading="lazy" alt="Lesson dashboard and route choices: launching navigation from the class schedule.">
-          <figcaption>Mobile integration: navigation launches from the class schedule into a route preview.</figcaption>
-        </figure>
-        <figure class="case-visual">
-          <img src="../assets/img/cicerone/journey.png" width="1376" height="1214" loading="lazy" alt="Step-by-step journey: route preview and detailed guidance views.">
-          <figcaption>Route preview and step-by-step guidance connect the research findings to the navigation flow.</figcaption>
-        </figure>
+        <div class="phone-row phone-row-3">
+            <figure class="shot phone-shot" tabindex="0">
+              <img src="../assets/img/cicerone/m-dashboard.jpg" width="560" height="1214" loading="lazy" alt="Home screen with today's lessons, each with a Navigate button">
+              <figcaption>Mobile integration</figcaption>
+            </figure>
+            <figure class="shot phone-shot" tabindex="0">
+              <img src="../assets/img/cicerone/m-navigation.jpg" width="560" height="1214" loading="lazy" alt="Navigation in walk impediment mode with a step-free route on the floor map">
+              <figcaption>Mobile navigation</figcaption>
+            </figure>
+            <figure class="shot phone-shot" tabindex="0">
+              <img src="../assets/img/cicerone/m-reduced.jpg" width="560" height="1214" loading="lazy" alt="Reduced mobility mode with rush hours and step-by-step directions with photos">
+              <figcaption>Reduced mobility mode</figcaption>
+            </figure>
+        </div>
         <p><strong>Web app</strong> — navigation from the class schedule and other features of UniTrento’s student web app</p>
         <div class="shot-grid">
           <figure class="shot shot-wide" tabindex="0">
@@ -186,14 +193,20 @@
           <li>Route preview.</li>
           <li>Step-by-step directions.</li>
         </ul>
-        <figure class="kiosk-gallery">
-          <div class="kiosk-row">
+        <div class="kiosk-row">
+          <figure class="shot kiosk-shot kiosk-photo-wrap" tabindex="0">
             <img class="kiosk-photo" src="../assets/img/cicerone/kiosk.png" width="631" height="672" loading="lazy" alt="Freestanding touchscreen kiosk showing the Cicerone building map">
+            <figcaption>Kiosk mockup</figcaption>
+          </figure>
+          <figure class="shot kiosk-shot" tabindex="0">
             <img src="../assets/img/cicerone/kiosk-map.jpg" width="800" height="1125" loading="lazy" alt="Kiosk interface: building map with filters and today's lessons, each with a Navigate button">
+            <figcaption>Kiosk map</figcaption>
+          </figure>
+          <figure class="shot kiosk-shot" tabindex="0">
             <img src="../assets/img/cicerone/kiosk-route.jpg" width="800" height="1125" loading="lazy" alt="Kiosk interface: route preview to Classroom 4 with travel time, arrival time and step-by-step option">
-          </div>
-          <figcaption>Kiosk: map with filters and today's lessons, then a route preview with step-by-step directions.</figcaption>
-        </figure>
+            <figcaption>Route preview</figcaption>
+          </figure>
+        </div>
         <p><strong>QR code entry points</strong> — a low-cost fallback that enables navigation without any infrastructure investment</p>
       </section>
 
@@ -238,22 +251,18 @@
         <p class="case-label">11 / Looking back</p>
         <h2>Reflection</h2>
         <h3>What I'm proud of:</h3>
-        <p>The research phase held up. The decision to seek out a blind user for a real interview rather than relying on personas built from literature alone produced insights that shaped the product in concrete, specific ways.</p>
+        <p>The research phase, with a feasibility study covering the technical, operational, legal and financial aspects, proved worthwhile and made it possible to evaluate the product from every angle.</p>
+        <p>Likewise, the decision to interview a blind user, rather than relying solely on user personas built from the literature, yielded insights that had a concrete, tangible impact on the product.</p>
         <h3>What I'd do differently:</h3>
         <p>More usability testing on the prototypes, specifically with users across all three persona types. The TELOS analysis gave us confidence in viability, but actual interaction testing on the navigation flows would have strengthened the design rationale considerably.</p>
         <h3>What this project showed me:</h3>
+        <p>Inclusive design isn’t just about accessibility — it makes the end product more effective for all.</p>
         <p>System-level thinking and user-centred design aren't in tension — the best solutions live at their intersection.</p>
       </section>
 
-      <section id="tools">
-        <p class="case-label">12 / Methods &amp; practice</p>
-        <h2>Tools &amp; skills</h2>
-        <p>Tools: Mappedin.com (prototype), Figma (UI review), academic literature, qualitative interviews</p>
-        <p>Skills demonstrated: user research, persona development, journey mapping, feasibility analysis, inclusive design</p>
-      </section>
 
       <section id="materials">
-        <p class="case-label">13 / Additional material</p>
+        <p class="case-label">12 / Additional material</p>
         <h2>Check out additional material</h2>
         <ol class="materials">
           <li><a href="https://drive.google.com/drive/folders/1-QHrdNlT_Wcqx9UdeK0sMRBeC2WkzBsU?usp=drive_link" target="_blank" rel="noopener">Presentations and other documents ↗</a></li>
@@ -290,7 +299,8 @@
     </div>
   </footer>
 
-  <script src="../assets/case.js?v=28"></script>
-  <script src="../assets/sparkles.js?v=28"></script>
+  <script src="../assets/lightbox.js?v=29"></script>
+  <script src="../assets/case.js?v=29"></script>
+  <script src="../assets/sparkles.js?v=29"></script>
 </body>
 </html>
