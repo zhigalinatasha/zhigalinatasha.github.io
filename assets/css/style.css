@@ -701,3 +701,20 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* Stardust layer: covers the whole page, clips its stars so they never extend it */
 .stardust-layer { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 9999; }
 .stardust { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
+
+/* Journey v3: Experience + Publications on the left, Education + Methodologies on the right */
+.journey-grid > div:last-child { display: block; }
+.journey-grid .edu-list { flex: none; }
+.journey-grid .edu-card { flex: none; display: block; }
+.journey-grid .tags { margin-top: 16px; }
+
+/* Vika Namaste card: subtitle in the same black as the other cards */
+.c-vika { --c2: var(--ink); }
+.mosaic .tile-carousel .carousel-frame img { transition: opacity 1s ease; }
+.mosaic.js-masonry .tile-carousel .carousel-frame { aspect-ratio: auto !important; height: 100%; }
+/* Keep both Journey columns ending on one line: education cards absorb the difference */
+@media (min-width: 901px) {
+  .journey-grid > div:last-child { display: flex; flex-direction: column; }
+  .journey-grid .edu-list { flex: 1; }
+  .journey-grid .edu-card { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+}
