@@ -35,34 +35,105 @@
   });
 })();
 
-// Masonry grid: landscape tiles span two columns; each tile's row span is
-// computed from its photo's proportions so nothing is cropped and gaps are
-// filled densely. Without this script the CSS column layout is used.
+// Gap-free photo grid. Tiles are packed into columns (4 on desktop, 3 on
+// tablets, 2 on phones); landscape tiles span two columns. For each column
+// count we try many orders (the first photo stays first) and keep the one that
+// needs the least adjustment; then the remaining small holes and the uneven
+// bottom are closed by making the tile above slightly taller (its photo is
+// cropped a little with object-fit: cover). Result: no empty spots and a flat
+// bottom edge on every screen. Without JavaScript the CSS column layout is used.
 (function () {
   var grid = document.querySelector('.mosaic');
   if (!grid) return;
-  var ROW = 4;
-  function ratio(tile) {
-    if (tile.dataset.ratio) return +tile.dataset.ratio;
-    var img = tile.querySelector('img');
+  var tiles = [].slice.call(grid.querySelectorAll('.tile'));
+  var cache = {};
+
+  function ratio(t) {
+    if (t.dataset.ratio) return +t.dataset.ratio;
+    var img = t.querySelector('img');
     return (+img.getAttribute('height')) / (+img.getAttribute('width'));
   }
-  function layout() {
-    grid.classList.add('js-masonry');
-    var cs = getComputedStyle(grid);
-    var cols = cs.gridTemplateColumns.split(' ').length;
-    var gap = parseFloat(cs.columnGap) || 16;
-    var colW = (grid.clientWidth - gap * (cols - 1)) / cols;
-    grid.querySelectorAll('.tile').forEach(function (t) {
-      var span = t.classList.contains('wide') ? Math.min(2, cols) : 1;
+  function colsFor(w) { return w >= 1000 ? 4 : w >= 640 ? 3 : 2; }
+
+  // deterministic pseudo-random numbers so the layout is stable for a width
+  function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+
+  function pack(order, cols, colW, gap) {
+    var h = [], last = [], i, k, placed = [], holes = 0;
+    for (k = 0; k < cols; k++) { h[k] = 0; last[k] = -1; }
+    for (i = 0; i < order.length; i++) {
+      var t = order[i], span = t.wide ? Math.min(2, cols) : 1;
+      var best = 0, bestTop = Infinity;
+      for (var c = 0; c + span <= cols; c++) {
+        var top = 0; for (k = c; k < c + span; k++) top = Math.max(top, h[k]);
+        if (top < bestTop - 0.5) { bestTop = top; best = c; }
+      }
       var w = colW * span + gap * (span - 1);
-      t.style.gridColumn = 'span ' + span;
-      t.style.gridRowEnd = 'span ' + Math.round((w * ratio(t) + gap) / ROW);
+      var item = { t: t, col: best, span: span, top: bestTop, w: w, hNat: w * t.r, ext: 0, below: [] };
+      for (k = best; k < best + span; k++) {
+        if (last[k] >= 0) placed[last[k]].below.push({ k: k, gapPx: bestTop - h[k] });
+        else if (bestTop > 0.5) holes += 1000 + bestTop;   // empty space at the top of a column
+        last[k] = i;
+      }
+      placed.push(item);
+      for (k = best; k < best + span; k++) h[k] = bestTop + item.hNat + gap;
+    }
+    var H = Math.max.apply(null, h);
+    for (k = 0; k < cols; k++) if (last[k] >= 0) placed[last[k]].below.push({ k: k, gapPx: H - h[k] });
+    // each tile grows by the hole beneath it; a wide tile needs the same hole in both columns
+    var cost = holes;
+    placed.forEach(function (it) {
+      var need = {};
+      it.below.forEach(function (b) { need[b.k] = Math.max(need[b.k] || 0, b.gapPx); });
+      var vals = Object.keys(need).map(function (k) { return need[k]; });
+      for (var c = it.col; c < it.col + it.span; c++) if (!(c in need)) vals.push(0);
+      var mx = Math.max.apply(null, vals.concat([0])), mn = Math.min.apply(null, vals.concat([mx]));
+      if (it.span > 1 && mx - mn > 1) cost += 1000 + (mx - mn);   // cannot close unequal holes under a wide tile
+      it.ext = it.span > 1 ? mn : mx;
+      var f = it.ext / it.hNat;
+      cost += f + (f > 0.18 ? (f - 0.18) * 20 : 0);
     });
+    return { placed: placed, H: H, cost: cost };
   }
+
+  function layout() {
+    var cs = getComputedStyle(grid);
+    var gap = window.innerWidth < 900 ? 10 : 16;
+    var width = grid.clientWidth;
+    var cols = colsFor(width);
+    var colW = (width - gap * (cols - 1)) / cols;
+    var items = tiles.map(function (t) { return { el: t, r: ratio(t), wide: t.classList.contains('wide') }; });
+    var key = cols;
+    var order = cache[key];
+    if (!order) {
+      var rand = rng(cols * 7919), bestRes = null, base = items.slice(1);
+      for (var n = 0; n < 4000; n++) {
+        var cand = base.slice();
+        if (n > 0) for (var i = cand.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp; }
+        var res = pack([items[0]].concat(cand), cols, colW, gap);
+        if (!bestRes || res.cost < bestRes.cost) { bestRes = res; order = [items[0]].concat(cand).map(function (x) { return x.el; }); }
+      }
+      cache[key] = order;
+    }
+    var byEl = new Map(items.map(function (x) { return [x.el, x]; }));
+    var res = pack(order.map(function (el) { return byEl.get(el); }), cols, colW, gap);
+    grid.classList.add('js-packed');
+    res.placed.forEach(function (it) {
+      var s = it.t.el.style;
+      s.left = (it.col * (colW + gap)) + 'px';
+      s.top = it.top + 'px';
+      s.width = it.w + 'px';
+      s.height = (it.hNat + it.ext) + 'px';
+    });
+    grid.style.height = (res.H - gap) + 'px';
+  }
+
   layout();
-  var raf;
-  window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
+  var raf, lastW = grid.clientWidth;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { if (grid.clientWidth !== lastW) { lastW = grid.clientWidth; layout(); } });
+  });
 })();
 
 // Scale Selected Work cards so two of them (plus a 40px gap) fill the row.
