@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/style.css?v=32">
 </head>
 <body>
 
@@ -244,9 +244,17 @@
         <h2 class="block-title block-title-sm">What I do when I'm not working</h2>
       </div>
       <div class="mosaic">
-        <figure class="tile" tabindex="0">
+        <figure class="tile" data-pin="1" tabindex="0">
           <img src="assets/img/hobbies/hobby-15.jpg" width="562" height="1000" alt="Nataliya with a camera on a mountain trail" loading="lazy">
           <figcaption>Taking photos</figcaption>
+        </figure>
+        <figure class="tile tile-carousel" tabindex="0" data-ratio="1.3333" data-pin="2" aria-label="Watercolour paintings, 2 photos">
+          <div class="carousel-frame" style="aspect-ratio:750/1000">
+            <img class="is-active" src="assets/img/hobbies/hobby-01.jpg" alt="Watercolour painting of a hare" loading="lazy">
+            <img src="assets/img/hobbies/hobby-daffodil.jpg" alt="Watercolour painting of daffodils with their bulb and roots, next to a paint palette" loading="lazy">
+          </div>
+          <ol class="carousel-dots" aria-hidden="true"><li class="is-active"></li><li></li></ol>
+          <figcaption>Painting in watercolour</figcaption>
         </figure>
         <figure class="tile" tabindex="0">
           <img src="assets/img/hobbies/hobby-08.jpg" width="562" height="1000" alt="Church domes against the evening sky" loading="lazy">
@@ -309,10 +317,6 @@
           <img src="assets/img/hobbies/hobby-16.jpg" width="562" height="1000" alt="Resting on a rock on a mountain trail" loading="lazy">
           <figcaption>Hiking and travelling</figcaption>
         </figure>
-        <figure class="tile" tabindex="0">
-          <img src="assets/img/hobbies/hobby-01.jpg" width="750" height="1000" alt="Watercolour painting of a hare" loading="lazy">
-          <figcaption>Painting in watercolour</figcaption>
-        </figure>
         <figure class="tile tile-carousel" tabindex="0" data-ratio="1.3333" aria-label="Photography: dried flowers and a theatre, 2 photos">
           <div class="carousel-frame" style="aspect-ratio:750/1000">
             <img class="is-active" src="assets/img/hobbies/hobby-11.jpg" alt="Dried flowers on a white background" loading="lazy">
@@ -349,9 +353,9 @@
       </div>
     </div>
   </footer>
-  <script src="assets/certificates.js?v=31"></script>
-  <script src="assets/hobbies.js?v=31"></script>
+  <script src="assets/certificates.js?v=32"></script>
+  <script src="assets/hobbies.js?v=32"></script>
 
-  <script src="assets/sparkles.js?v=31"></script>
+  <script src="assets/sparkles.js?v=32"></script>
 </body>
 </html>

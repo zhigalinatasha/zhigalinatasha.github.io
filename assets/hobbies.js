@@ -37,7 +37,7 @@
 
 // Gap-free photo grid. Tiles are packed into columns (4 on desktop, 3 on
 // tablets, 2 on phones); landscape tiles span two columns. For each column
-// count we try many orders (the first photo stays first) and keep the one that
+// count we try many orders (tiles marked data-pin keep their place at the top) and keep the one that
 // needs the least adjustment; then the remaining small holes and the uneven
 // bottom are closed by making the tile above slightly taller (its photo is
 // cropped a little with object-fit: cover). Result: no empty spots and a flat
@@ -106,12 +106,13 @@
     var key = cols;
     var order = cache[key];
     if (!order) {
-      var rand = rng(cols * 7919), bestRes = null, base = items.slice(1);
+      var pinned = items.filter(function (x) { return x.el.hasAttribute('data-pin'); }).sort(function (a, b) { return a.el.dataset.pin - b.el.dataset.pin; });
+      var rand = rng(cols * 7919), bestRes = null, base = items.filter(function (x) { return !x.el.hasAttribute('data-pin'); });
       for (var n = 0; n < 4000; n++) {
         var cand = base.slice();
         if (n > 0) for (var i = cand.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp; }
-        var res = pack([items[0]].concat(cand), cols, colW, gap);
-        if (!bestRes || res.cost < bestRes.cost) { bestRes = res; order = [items[0]].concat(cand).map(function (x) { return x.el; }); }
+        var res = pack(pinned.concat(cand), cols, colW, gap);
+        if (!bestRes || res.cost < bestRes.cost) { bestRes = res; order = pinned.concat(cand).map(function (x) { return x.el; }); }
       }
       cache[key] = order;
     }
