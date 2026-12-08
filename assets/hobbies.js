@@ -114,6 +114,10 @@
         var res = pack(pinned.concat(cand), cols, colW, gap);
         if (!bestRes || res.cost < bestRes.cost) { bestRes = res; order = pinned.concat(cand).map(function (x) { return x.el; }); }
       }
+      // swap tiles marked with the same data-swap value (same proportions, so the packing stays gap-free)
+      var pairs = {};
+      order.forEach(function (el, i) { var g = el.dataset.swap; if (g) (pairs[g] = pairs[g] || []).push(i); });
+      Object.keys(pairs).forEach(function (g) { var ix = pairs[g]; if (ix.length === 2) { var t = order[ix[0]]; order[ix[0]] = order[ix[1]]; order[ix[1]] = t; } });
       cache[key] = order;
     }
     var byEl = new Map(items.map(function (x) { return [x.el, x]; }));
