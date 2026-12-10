@@ -4,7 +4,8 @@
 // (then scroll to pan). Close with the × button, a click on the backdrop or Esc.
 (function () {
   var body = document.querySelector('.case-body');
-  if (!body || typeof HTMLDialogElement !== 'function') return;
+  var mosaic = document.querySelector('.mosaic');
+  if ((!body && !mosaic) || typeof HTMLDialogElement !== 'function') return;
 
   var dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
@@ -25,7 +26,21 @@
     dlg.showModal();
   }
 
-  body.querySelectorAll('img').forEach(function (el) {
+  // Homepage photo grid: clicking a tile opens the photo currently shown in it
+  if (mosaic) {
+    mosaic.querySelectorAll('.tile').forEach(function (tile) {
+      tile.classList.add('zoomable');
+      function current() { return tile.querySelector('.carousel-frame img.is-active') || tile.querySelector('img'); }
+      function show() {
+        var el = current(), fc = tile.querySelector('figcaption');
+        open(el.currentSrc || el.src, el.alt, fc ? fc.textContent.trim() : '');
+      }
+      tile.addEventListener('click', show);
+      tile.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); show(); } });
+    });
+  }
+
+  if (body) body.querySelectorAll('img').forEach(function (el) {
     el.classList.add('zoomable');
     var fig = el.closest('figure');
     var caption = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : '';

@@ -841,3 +841,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .mosaic.js-packed .tile { position: absolute; margin: 0; break-inside: auto; grid-column: auto !important; grid-row-end: auto !important; }
 .mosaic.js-packed .tile > img, .mosaic.js-packed .tile .carousel-frame { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto !important; }
 .mosaic.js-packed .tile .carousel-frame img { height: 100%; object-fit: cover; }
+
+/* Homepage photo tiles open in the viewer; the flexible tile is cropped from the top */
+.mosaic .tile.zoomable { cursor: zoom-in; }
+.mosaic .tile[data-flex="top"] > img { object-position: center bottom; }

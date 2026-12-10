@@ -24,8 +24,7 @@
     }
     function pause() { clearTimeout(startTimer); startTimer = null; clearInterval(timer); timer = null; }
     function next() { pause(); show(i + 1); if (visible) play(); }
-    tile.addEventListener('click', next);
-    tile.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+    tile.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); } });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
@@ -69,7 +68,7 @@
         if (top < bestTop - 0.5) { bestTop = top; best = c; }
       }
       var w = colW * span + gap * (span - 1);
-      var item = { t: t, col: best, span: span, top: bestTop, w: w, hNat: w * t.r, ext: 0, below: [] };
+      var item = { t: t, col: best, span: span, top: bestTop, w: w, hNat: w * t.r * (t.f || 1), ext: 0, below: [] };
       for (k = best; k < best + span; k++) {
         if (last[k] >= 0) placed[last[k]].below.push({ k: k, gapPx: bestTop - h[k] });
         else if (bestTop > 0.5) holes += 1000 + bestTop;   // empty space at the top of a column
@@ -82,6 +81,7 @@
     for (k = 0; k < cols; k++) if (last[k] >= 0) placed[last[k]].below.push({ k: k, gapPx: H - h[k] });
     // each tile grows by the hole beneath it; a wide tile needs the same hole in both columns
     var cost = holes;
+    order.forEach(function (t) { if (t.f && t.f < 1) cost += (1 - t.f) * 0.4; });  // cropping the flexible tile from the top is cheap
     placed.forEach(function (it) {
       var need = {};
       it.below.forEach(function (b) { need[b.k] = Math.max(need[b.k] || 0, b.gapPx); });
@@ -105,6 +105,8 @@
     var items = tiles.map(function (t) { return { el: t, r: ratio(t), wide: t.classList.contains('wide') }; });
     var key = cols;
     var order = cache[key];
+    var flexItem = items.filter(function (x) { return x.el.dataset.flex; })[0];
+    if (order && flexItem) flexItem.f = cache['f' + key];
     if (!order) {
       var pinned = items.filter(function (x) { return x.el.hasAttribute('data-pin'); }).sort(function (a, b) { return a.el.dataset.pin - b.el.dataset.pin; });
       var rand = rng(cols * 7919), bestRes = null, base = items.filter(function (x) { return !x.el.hasAttribute('data-pin'); });
@@ -114,10 +116,27 @@
         var res = pack(pinned.concat(cand), cols, colW, gap);
         if (!bestRes || res.cost < bestRes.cost) { bestRes = res; order = pinned.concat(cand).map(function (x) { return x.el; }); }
       }
-      // swap tiles marked with the same data-swap value (same proportions, so the packing stays gap-free)
+      // swap tiles marked with the same data-swap value, then re-balance the
+      // other free tiles (and the top crop of the data-flex tile) around them
       var pairs = {};
       order.forEach(function (el, i) { var g = el.dataset.swap; if (g) (pairs[g] = pairs[g] || []).push(i); });
       Object.keys(pairs).forEach(function (g) { var ix = pairs[g]; if (ix.length === 2) { var t = order[ix[0]]; order[ix[0]] = order[ix[1]]; order[ix[1]] = t; } });
+      var byEl0 = new Map(items.map(function (x) { return [x.el, x]; }));
+      var flex = items.filter(function (x) { return x.el.dataset.flex; })[0];
+      var free = []; order.forEach(function (el, i) { if (!el.hasAttribute('data-pin') && !el.dataset.swap) free.push(i); });
+      var fs = [1, 0.92, 0.85, 0.78, 0.7, 0.62];
+      var curF = 1;
+      function costOf(ord, f) { if (flex) flex.f = f; return pack(ord.map(function (el) { return byEl0.get(el); }), cols, colW, gap).cost; }
+      var cur = costOf(order, curF);
+      for (var it2 = 0; it2 < 3000; it2++) {
+        var trial = order.slice(), tf = curF;
+        if (rand() < 0.2 || free.length < 2) tf = fs[Math.floor(rand() * fs.length)];
+        else { var a = free[Math.floor(rand() * free.length)], b2 = free[Math.floor(rand() * free.length)], tt = trial[a]; trial[a] = trial[b2]; trial[b2] = tt; }
+        var c2 = costOf(trial, tf);
+        if (c2 < cur) { cur = c2; order = trial; curF = tf; }
+      }
+      if (flex) flex.f = curF;
+      cache['f' + key] = curF;
       cache[key] = order;
     }
     var byEl = new Map(items.map(function (x) { return [x.el, x]; }));
