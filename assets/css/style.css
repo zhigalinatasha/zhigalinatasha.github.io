@@ -648,11 +648,9 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .cam-frame {
   position: absolute; left: 0; right: 0;
   top: calc(var(--u) * 750); height: calc(var(--u) * 376);
-  overflow: hidden; opacity: 0;
-  background: #000;
+  overflow: hidden;
+  background: #000; /* camera is off until the is-camera phase: no photo shows before it */
 }
-.feed-phone--mirror.is-camera .cam-frame,
-.feed-phone--mirror.is-live .cam-frame { opacity: 1; transition: opacity .35s ease; }
 .cam-feed, .cam-nose {
   background-image: url(../img/brainrot/mirror-feed.jpg);
   background-size: calc(var(--u) * 375) auto;
