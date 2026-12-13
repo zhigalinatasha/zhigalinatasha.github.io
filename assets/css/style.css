@@ -629,3 +629,108 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .feed-phone.is-fading { opacity: 0; transition: opacity .5s ease; }
 .feed-phone { transition: opacity .5s ease; }
 @media (max-width: 600px) { .feed-phone { --w: 240px; } }
+
+/* ---------- Brainrot: The Mirror (front camera inside a post) ---------- */
+.feed-phone--mirror.is-scrolling .feed-track { animation: mirror-scroll 3.4s cubic-bezier(.5,0,.3,1) forwards; }
+.feed-phone--mirror.is-camera .feed-track,
+.feed-phone--mirror.is-live .feed-track { transform: translateY(calc(var(--u) * -600)); }
+@keyframes mirror-scroll {
+  0%   { transform: translateY(0); }
+  38%  { transform: translateY(calc(var(--u) * -300)); }
+  50%  { transform: translateY(calc(var(--u) * -300)); }
+  92%  { transform: translateY(calc(var(--u) * -615)); }
+  100% { transform: translateY(calc(var(--u) * -600)); }
+}
+.cam-dot { display: block; width: calc(var(--u) * 7); height: calc(var(--u) * 7); margin-right: calc(var(--u) * 6); align-self: center; border-radius: 50%; background: #34c759; opacity: 0; transform: scale(.3); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.feed-phone--mirror.is-camera .cam-dot,
+.feed-phone--mirror.is-live .cam-dot { opacity: 1; transform: none; }
+
+.cam-frame {
+  position: absolute; left: 0; right: 0;
+  top: calc(var(--u) * 750); height: calc(var(--u) * 376);
+  overflow: hidden; opacity: 0;
+  background: #000;
+}
+.feed-phone--mirror.is-camera .cam-frame,
+.feed-phone--mirror.is-live .cam-frame { opacity: 1; transition: opacity .35s ease; }
+.cam-feed, .cam-nose {
+  background-image: url(../img/brainrot/mirror-feed.jpg);
+  background-size: calc(var(--u) * 375) auto;
+}
+.cam-feed {
+  position: absolute; inset: 0;
+  background-position: 0 calc(var(--u) * -750);
+  transform-origin: 50% 60%;
+  clip-path: circle(0% at 50% 50%);
+  filter: blur(10px) brightness(1.8) saturate(.4);
+}
+.feed-phone--mirror.is-camera .cam-feed { animation: cam-open 1.6s cubic-bezier(.3,.8,.3,1) .6s forwards; }
+@keyframes cam-open {
+  0%   { clip-path: circle(0% at 50% 50%); filter: blur(10px) brightness(1.8) saturate(.4); }
+  45%  { clip-path: circle(75% at 50% 50%); filter: blur(7px) brightness(1.4) saturate(.6); }
+  70%  { filter: blur(1px) brightness(1.05) saturate(1); }
+  80%  { filter: blur(3px) brightness(1) saturate(1); }
+  100% { clip-path: circle(75% at 50% 50%); filter: none; }
+}
+.feed-phone--mirror.is-live .cam-feed {
+  clip-path: circle(75% at 50% 50%); filter: none;
+  animation: cam-breathe 2.4s ease-in-out infinite, cam-handheld 3.1s ease-in-out infinite;
+}
+/* scale is kept above 1 so the frame never shows its edges while it moves */
+@keyframes cam-breathe {
+  0%, 100% { scale: 1.06; }
+  50%      { scale: 1.1; }
+}
+@keyframes cam-handheld {
+  0%   { translate: 0 0; rotate: 0deg; }
+  20%  { translate: calc(var(--u) * -4) calc(var(--u) * 2); rotate: -.8deg; }
+  45%  { translate: calc(var(--u) * 3) calc(var(--u) * -3); rotate: .6deg; }
+  70%  { translate: calc(var(--u) * -2) calc(var(--u) * 3); rotate: -.4deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+/* nose & mouth: a copy of that patch that twitches like sniffing */
+.cam-nose {
+  position: absolute;
+  left: calc(var(--u) * 115); top: calc(var(--u) * 215);
+  width: calc(var(--u) * 150); height: calc(var(--u) * 150);
+  background-position: calc(var(--u) * -115) calc(var(--u) * -965);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+          mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  transform-origin: 50% 35%;
+}
+.feed-phone--mirror.is-live .cam-nose { animation: cam-sniff 1.7s ease-in-out infinite; }
+@keyframes cam-sniff {
+  0%, 40%, 100% { transform: none; }
+  48% { transform: scale(1.06, 1.08) translateY(calc(var(--u) * -2)); }
+  56% { transform: none; }
+  64% { transform: scale(1.05, 1.07) translateY(calc(var(--u) * -2)); }
+  72% { transform: none; }
+}
+.cam-off {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  opacity: 0;
+}
+.cam-off svg { width: calc(var(--u) * 44); height: calc(var(--u) * 44); fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.feed-phone--mirror.is-camera .cam-off { animation: cam-icon 1s ease forwards; }
+@keyframes cam-icon {
+  0%   { opacity: 0; transform: scale(.7); }
+  35%  { opacity: 1; transform: scale(1); }
+  65%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.cam-ui { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.feed-phone--mirror.is-live .cam-ui { opacity: 1; }
+.cam-badge {
+  position: absolute; left: calc(var(--u) * 14); top: calc(var(--u) * 14);
+  display: flex; align-items: center; gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 5) calc(var(--u) * 10);
+  border-radius: 99px; background: rgba(0,0,0,.45);
+  color: #fff; font-size: calc(var(--u) * 12); font-weight: 600; letter-spacing: .02em;
+}
+.cam-badge i { width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; background: #ff3b30; animation: cam-rec 1.2s steps(2, jump-none) infinite; }
+@keyframes cam-rec { 50% { opacity: .2; } }
+.cam-corner { position: absolute; width: calc(var(--u) * 22); height: calc(var(--u) * 22); border: 2px solid rgba(255,255,255,.85); }
+.cam-corner.tl { left: calc(var(--u) * 14); top: calc(var(--u) * 50); border-right: 0; border-bottom: 0; }
+.cam-corner.tr { right: calc(var(--u) * 14); top: calc(var(--u) * 50); border-left: 0; border-bottom: 0; }
+.cam-corner.bl { left: calc(var(--u) * 14); bottom: calc(var(--u) * 14); border-right: 0; border-top: 0; }
+.cam-corner.br { right: calc(var(--u) * 14); bottom: calc(var(--u) * 14); border-left: 0; border-top: 0; }
