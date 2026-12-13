@@ -111,6 +111,51 @@
         <p>I contributed to the ideation of several features, each mapped directly to a specific addiction pattern we had identified:</p>
         <h3>Reworked scroll with stopping cues</h3>
         <p>Rather than an infinite feed, the app surfaces a prompt after a set amount of content. The prompt shows how many times the user has already chosen to load more — and the "quit" button grows progressively larger with each reload. The escalation is deliberate: it mirrors the user's own behaviour back at them.</p>
+        <figure class="feed-demo" aria-label="Animation: scrolling the feed until a stopping cue appears">
+          <div class="feed-phone" data-feed-demo>
+            <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><i></i><i></i><i></i></span></div>
+            <div class="feed-track">
+              <img src="../assets/img/brainrot/feed-scroll.png" width="375" height="1246" alt="" loading="lazy">
+              <div class="feed-cue">
+                <svg class="feed-ring" viewBox="0 0 140 140" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#3f7ae6"/>
+                      <stop offset=".55" stop-color="#9b3fc8"/>
+                      <stop offset="1" stop-color="#e0457a"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="feed-rays">
+                    <line style="--i:0" x1="70" y1="32" x2="70" y2="20" stroke="#7a45d8" transform="rotate(0 70 70)"/>
+                    <line style="--i:1" x1="70" y1="32" x2="70" y2="20" stroke="#9b3fc8" transform="rotate(30 70 70)"/>
+                    <line style="--i:2" x1="70" y1="32" x2="70" y2="20" stroke="#b83cb0" transform="rotate(60 70 70)"/>
+                    <line style="--i:3" x1="70" y1="32" x2="70" y2="20" stroke="#cf3a97" transform="rotate(90 70 70)"/>
+                    <line style="--i:4" x1="70" y1="32" x2="70" y2="20" stroke="#dc3b82" transform="rotate(120 70 70)"/>
+                    <line style="--i:5" x1="70" y1="32" x2="70" y2="20" stroke="#e0457a" transform="rotate(150 70 70)"/>
+                    <line style="--i:6" x1="70" y1="32" x2="70" y2="20" stroke="#9a4cd0" transform="rotate(180 70 70)"/>
+                    <line style="--i:7" x1="70" y1="32" x2="70" y2="20" stroke="#3f7ae6" transform="rotate(210 70 70)"/>
+                    <line style="--i:8" x1="70" y1="32" x2="70" y2="20" stroke="#3b6fe6" transform="rotate(240 70 70)"/>
+                    <line style="--i:9" x1="70" y1="32" x2="70" y2="20" stroke="#4466e2" transform="rotate(270 70 70)"/>
+                    <line style="--i:10" x1="70" y1="32" x2="70" y2="20" stroke="#505ce0" transform="rotate(300 70 70)"/>
+                    <line style="--i:11" x1="70" y1="32" x2="70" y2="20" stroke="#6450dc" transform="rotate(330 70 70)"/>
+                  </g>
+                  <circle class="feed-ring-track" cx="70" cy="70" r="22"/>
+                  <circle class="feed-ring-arc" cx="70" cy="70" r="22" pathLength="100"/>
+                  <g class="feed-pause"><rect x="63.5" y="62" width="3.5" height="16" rx="1.5"/><rect x="73" y="62" width="3.5" height="16" rx="1.5"/></g>
+                </svg>
+                <div class="feed-warning">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/></svg>
+                  <p>You already clicked here <b>5</b> times today, do you really need more?</p>
+                </div>
+                <div class="feed-actions">
+                  <span class="feed-quit">Quit</span>
+                  <span class="feed-more">Load more</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Scrolling to the end of the feed: a loading ring, then a stopping cue instead of more content.</figcaption>
+        </figure>
         <h3>The Mirror</h3>
         <p>A front-camera overlay that shows the user their own face while scrolling. The concept is deliberately confrontational: most unconscious scrolling happens with an expression of vacancy or mild distress. Seeing yourself is a moment of pattern interruption that no notification or timer can replicate.</p>
         <h3>Time-Spent Indicator</h3>
@@ -187,5 +232,6 @@
   </footer>
 
   <script src="../assets/case.js"></script>
+  <script src="../assets/feed-demo.js"></script>
 </body>
 </html>
