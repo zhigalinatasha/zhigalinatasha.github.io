@@ -783,3 +783,17 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .cam-corner.tr { right: calc(var(--u) * 14); top: calc(var(--u) * 50); border-left: 0; border-bottom: 0; }
 .cam-corner.bl { left: calc(var(--u) * 14); bottom: calc(var(--u) * 14); border-right: 0; border-top: 0; }
 .cam-corner.br { right: calc(var(--u) * 14); bottom: calc(var(--u) * 14); border-left: 0; border-top: 0; }
+
+/* ---------- Brainrot: static screens in the same phone frame ---------- */
+.feed-row { container-type: inline-size; width: 100%; display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
+/* three phones always share one row: width comes from the row, minus gaps and 2×6px borders each */
+.feed-phone--static {
+  --w: min(200px, calc((100cqw - 40px - 36px) / 3));
+  height: calc(var(--u) * 730);
+  border-width: 6px; border-radius: calc(var(--u) * 46);
+}
+.feed-phone--static img { display: block; width: 100%; height: auto; margin-top: calc(var(--u) * 34); }
+@media (max-width: 600px) {
+  .feed-row { gap: 8px; }
+  .feed-phone--static { --w: calc((100cqw - 16px - 36px) / 3); }
+}
