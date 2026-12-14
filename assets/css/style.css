@@ -867,6 +867,3 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .cards, .journey-grid, .mosaic { margin-top: 28px; }
   .work, .teaser, .journey, .hobbies { padding-block: 64px; }
 }
-/* About me on its own band; Journey back on the page background */
-.journey { background: var(--bg); border-top: 1px solid var(--line); }
-.journey .tag { background: var(--bg-soft); }
