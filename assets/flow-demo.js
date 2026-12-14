@@ -3,7 +3,8 @@
 // Coordinates are in the 375x812 screenshot space.
 (function () {
   var SCRIPTS = {
-    functionalities: async function (f) {
+    'content-filter': async function (f) {
+      // 1. Functionalities
       await f.wait(1000);
       await f.tap(110, 637, true); await f.push('functionalities'); await f.wait(700);
       await f.tap(334, 235); f.toggle('share'); await f.wait(650);
@@ -12,21 +13,20 @@
       await f.tap(340, 256); f.radio(2); await f.wait(1100);
       f.el('[data-id="reels-count"]').classList.add('is-shown');
       await f.tap(35, 66); await f.pop('functionalities'); await f.wait(800);
-      await f.tap(190, 647, true); await f.push('timelimit'); await f.wait(1900);
+      await f.tap(190, 647, true); await f.push('timelimit-a'); await f.wait(1900);
       await f.tap(35, 66); await f.pop('functionalities'); await f.wait(700);
       await f.tap(35, 66); await f.pop('settings'); await f.wait(900);
-    },
-    preferences: async function (f) {
+      // 2. Content Preferences
       var S = 272; // how far the Content Preferences list scrolls
-      await f.wait(1000);
       await f.tap(130, 683, true); await f.push('prefs'); await f.wait(600);
       await f.scroll('prefs', 150, 700); await f.wait(150);
       await f.scroll('prefs', S, 900); await f.wait(500);
       await f.tap(236, 575 - S); f.seg('political', 0); await f.wait(700);
       await f.tap(236, 683 - S); f.seg('suggestive', 0); await f.wait(1100);
       await f.tap(35, 66); await f.pop('settings'); await f.wait(700);
+      // 3. Time Management
       await f.tap(116, 591, true); await f.push('time'); await f.wait(900);
-      await f.tap(190, 521, true); await f.push('timelimit'); await f.wait(700);
+      await f.tap(190, 521, true); await f.push('timelimit-b'); await f.wait(700);
       await f.tap(99, 333); f.el('[data-id="mon"]').classList.add('is-off'); await f.wait(500);
       await f.tap(143, 333); f.el('[data-id="tue"]').classList.add('is-off');
       f.el('[data-id="days"]').classList.add('is-shown'); await f.wait(1700);

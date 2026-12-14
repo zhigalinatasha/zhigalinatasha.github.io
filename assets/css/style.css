@@ -924,3 +924,6 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .demo-pair { padding: 16px 10px; gap: 10px; }
   .demo-pair .feed-phone { --w: calc((100cqw - 10px - 20px - 20px) / 2); border-width: 5px; border-radius: 26px; }
 }
+.cf-pair--single .cf-phone { --w: min(280px, calc(100cqw - 16px)); }
+.cf-pair--single .cf-figure figcaption { max-width: 320px; }
+@media (max-width: 600px) { .cf-pair--single .cf-phone { --w: min(240px, calc(100cqw - 10px)); } }
