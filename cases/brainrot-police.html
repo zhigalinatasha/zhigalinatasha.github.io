@@ -66,9 +66,6 @@
           <p>Team: 4 people · My contribution: addiction pattern analysis, feature ideation</p>
           <p>Outcome: Grade 30/30</p>
         </div>
-        <figure class="phones plain single">
-          <img src="../assets/img/brainrot/re-entering.png" width="600" height="1300" alt="Re-entry screen: a small real-world task the user completes before returning to the app.">
-        </figure>
       </section>
 
       <section id="problem">
@@ -111,6 +108,9 @@
         <p>I contributed to the ideation of several features, each mapped directly to a specific addiction pattern we had identified:</p>
         <h3>Reworked scroll with stopping cues</h3>
         <p>Rather than an infinite feed, the app surfaces a prompt after a set amount of content. The prompt shows how many times the user has already chosen to load more — and the "quit" button grows progressively larger with each reload. The escalation is deliberate: it mirrors the user's own behaviour back at them.</p>
+        <h3>The Mirror</h3>
+        <p>A front-camera overlay that shows the user their own face while scrolling. The concept is deliberately confrontational: most unconscious scrolling happens with an expression of vacancy or mild distress. Seeing yourself is a moment of pattern interruption that no notification or timer can replicate.</p>
+        <div class="demo-pair">
         <figure class="feed-demo" aria-label="Animation: scrolling the feed until a stopping cue appears">
           <div class="feed-phone" data-feed-demo data-steps="700:is-scrolling,4100:is-loading,6300:is-done,11300:is-fading,11800:loop">
             <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><i></i><i></i><i></i></span></div>
@@ -156,8 +156,6 @@
           </div>
           <figcaption>Scrolling to the end of the feed: a loading ring, then a stopping cue instead of more content.</figcaption>
         </figure>
-        <h3>The Mirror</h3>
-        <p>A front-camera overlay that shows the user their own face while scrolling. The concept is deliberately confrontational: most unconscious scrolling happens with an expression of vacancy or mild distress. Seeing yourself is a moment of pattern interruption that no notification or timer can replicate.</p>
         <figure class="feed-demo" aria-label="Animation: scrolling the feed until the front camera turns on in a post">
           <div class="feed-phone feed-phone--mirror" data-feed-demo data-steps="700:is-scrolling,4100:is-camera,6200:is-live,12800:is-fading,13300:loop">
             <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><b class="cam-dot"></b><i></i><i></i><i></i></span></div>
@@ -176,6 +174,7 @@
           </div>
           <figcaption>The Mirror: mid-scroll, a post turns into the front camera — and the person scrolling sees themselves.</figcaption>
         </figure>
+        </div>
         <h3>Time-Spent Indicator</h3>
         <p>A persistent, floating badge showing time spent in-session. It cannot be dismissed — only repositioned. It shifts from grey to orange to red as usage increases, using colour as a pre-attentive signal that doesn't require the user to consciously seek out the information.</p>
         <figure class="feed-demo feed-demo--row">
@@ -219,6 +218,11 @@
             </figure>
         </div>
         <!-- /content-filter flows -->
+        <h3>Greyscale Mode</h3>
+        <p>Instagram's visual appeal is a significant part of its retention mechanism. Gradually desaturating the interface reduces stimulation without removing content — a softer intervention than a hard time limit.</p>
+        <figure class="phones single">
+          <img src="../assets/img/brainrot/greyscale-feed.png" width="600" height="1300" loading="lazy" alt="Instagram feed in greyscale mode.">
+        </figure>
         <h3>"I'm Quitting" Mode</h3>
         <p>A structured exit flow for users who want to take a break. Users set a duration, choose whether their content remains visible, and are required to confirm their intent. Re-entry requires completing a small real-world task — a deliberate moment of friction before re-engagement.</p>
         <figure class="phones">
@@ -227,11 +231,6 @@
         </figure>
         <h3>Removed: pull-to-refresh, "is typing" indicator</h3>
         <p>Some interventions are subtractive. Removing pull-to-refresh eliminates the slot machine mechanic entirely. Removing the "is typing" indicator reduces the social pressure to respond immediately.</p>
-        <h3>Greyscale Mode</h3>
-        <p>Instagram's visual appeal is a significant part of its retention mechanism. Gradually desaturating the interface reduces stimulation without removing content — a softer intervention than a hard time limit.</p>
-        <figure class="phones single">
-          <img src="../assets/img/brainrot/greyscale-feed.png" width="600" height="1300" loading="lazy" alt="Instagram feed in greyscale mode.">
-        </figure>
       </section>
 
       <section id="outcome">

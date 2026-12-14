@@ -910,3 +910,17 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .cf-pair { padding: 16px 10px; gap: 10px; }
   .cf-phone { --w: calc((100cqw - 10px - 32px - 20px) / 2); border-width: 5px; }
 }
+
+/* Reworked scroll + The Mirror side by side */
+.demo-pair {
+  container-type: inline-size;
+  display: flex; justify-content: center; align-items: flex-start; gap: 24px;
+  padding: 28px; border-radius: 8px; background: var(--accent-soft, #e4eae4);
+}
+.demo-pair .feed-demo { padding: 0; background: none; flex: 0 1 auto; }
+.demo-pair .feed-demo figcaption { max-width: 260px; }
+.demo-pair .feed-phone { --w: min(260px, calc((100cqw - 24px - 32px) / 2)); }
+@media (max-width: 600px) {
+  .demo-pair { padding: 16px 10px; gap: 10px; }
+  .demo-pair .feed-phone { --w: calc((100cqw - 10px - 20px - 20px) / 2); border-width: 5px; border-radius: 26px; }
+}
