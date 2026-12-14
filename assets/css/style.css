@@ -931,7 +931,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   100% { transform: rotate(var(--r)); }
 }
 /* Layout: a narrower card, text and badge side by side, the badge hangs from the card's top edge */
-.teaser-inner { max-width: 1040px; margin-inline: auto; justify-content: center; gap: 72px; padding: 56px 64px; }
+.teaser-inner { box-sizing: border-box; width: calc(100% - 2 * var(--pad-x)); max-width: calc(1440px - 2 * var(--pad-x)); margin-inline: auto; justify-content: center; gap: 72px; padding: 56px 64px; }
 .teaser-content { max-width: 540px; }
 .badge { --w: 236px; order: -1; margin: -56px 0 0; align-self: flex-start; }
 @media (max-width: 900px) {
