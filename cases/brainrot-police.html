@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,0,1&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=35">
+  <link rel="stylesheet" href="../assets/css/style.css?v=36">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <main class="case" style="--accent:#77609b; --accent-soft:#ece7f4; --accent-line:#d5cbe3;">
     <aside class="case-nav" aria-label="On this page">
       <div>
-        <p class="title">Brainrot Police</p>
+        <p class="title">On this page</p>
       </div>
       <hr>
       <ol>
@@ -58,10 +58,10 @@
         </nav>
         <h1 class="case-title">Brainrot Police — Ethical Redesign of Instagram</h1>
         <div class="facts">
-          <p>Role: Behavioral Researcher · Feature Conceptualist</p>
-          <p>Context: Master's in HCI, Social Interaction course · University of Trento</p>
-          <p>Team: 4 people · My contribution: addiction pattern analysis, feature ideation</p>
-          <p>Outcome: Grade 30/30</p>
+          <p><b>Context:</b> Master's in HCI, Social Interaction course · University of Trento</p>
+          <p><b>My contribution:</b> Addiction pattern analysis, feature ideation</p>
+          <p><b>Team &amp; Duration:</b> 4 people, 3 weeks</p>
+          <p><b>Outcome:</b> Grade 30/30</p>
         </div>
       </section>
 
@@ -70,7 +70,7 @@
         <h2>The Problem</h2>
         <p class="callout tinted">Instagram is not accidentally addictive. It is deliberately so.</p>
         <p>The platform's design exploits well-documented psychological mechanisms: variable reward schedules, social validation loops, and the absence of any natural stopping point. The result is a product that users often feel controlled by rather than in control of — leading to documented effects on mental health, sleep, productivity, and real-life relationships.</p>
-        <p>The challenge we set ourselves was not to build a less engaging Instagram. It was to build a more honest one: a platform that respects the user's autonomy instead of quietly working against it.</p>
+        <p>The challenge we set ourselves was not to build a less engaging Instagram. It was to build a more <em>honest</em> one: a platform that respects the user's autonomy instead of quietly working against it.</p>
       </section>
 
       <section id="research">
@@ -79,15 +79,21 @@
         <p>My primary contribution to this project was the behavioral analysis phase — identifying and mapping the specific design patterns through which Instagram sustains compulsive use.</p>
         <p>Drawing on psychological literature around habit formation, operant conditioning, and social comparison theory, and building directly on my undergraduate research on internet addiction, I structured the addiction mechanisms into three categories:</p>
         <h3>Behavioral loops</h3>
-        <p>Infinite scroll removes all natural stopping cues, enabling unconscious, indefinite use</p>
-        <p>Pull-to-refresh mirrors a slot machine: the unpredictability of the reward is precisely what makes it compelling</p>
-        <p>The dopamine cycle — seek, anticipate, receive — is engineered into the core feed experience</p>
+        <ul class="point-list">
+          <li><em>Infinite scroll</em> removes all natural stopping cues, enabling unconscious, indefinite use</li>
+          <li><em>Pull-to-refresh</em> mirrors a slot machine: the unpredictability of the reward is precisely what makes it compelling</li>
+          <li><em>The dopamine cycle</em> — seek, anticipate, receive — is engineered into the core feed experience</li>
+        </ul>
         <h3>Social pressure mechanics</h3>
-        <p>Likes, comments, and follower counts provide quantified social affirmation, making self-worth measurable and therefore gameable</p>
-        <p>"Is typing" indicators and read receipts create a sense of reciprocal obligation that keeps users tethered to the app</p>
-        <p>Notifications are tuned to trigger FOMO rather than to genuinely serve the user</p>
+        <ul class="point-list">
+          <li><em>Likes, comments, and follower counts</em> provide quantified social affirmation, making self-worth measurable and therefore gameable</li>
+          <li><em>"Is typing" indicators</em> and read receipts create a sense of reciprocal obligation that keeps users tethered to the app</li>
+          <li><em>Notifications</em> are tuned to trigger FOMO rather than to genuinely serve the user</li>
+        </ul>
         <h3>Interface design</h3>
-        <p>High-contrast visuals, autoplay video, and an algorithmically personalised feed are all optimised for retention, not satisfaction</p>
+        <ul class="point-list">
+          <li>High-contrast visuals, autoplay video, and an algorithmically personalised feed are all optimised for retention, not satisfaction</li>
+        </ul>
         <p>This mapping was the foundation everything else was built on. Every design decision we made traced back to a specific mechanism we had identified here.</p>
       </section>
 
@@ -95,8 +101,8 @@
         <p class="case-label">03 / Design Philosophy</p>
         <h2>Design Philosophy</h2>
         <p>We had a clear constraint: don't break Instagram. A redesign that removes what makes the platform valuable is not a solution — it just drives users to a competitor with the same problems.</p>
-        <p>Our approach was grounded in nudge theory: introduce slight resistance and awareness at the right moments, give users genuine control, and trust them to make better decisions when the interface stops hiding information from them.</p>
-        <p>The goal is not to force behaviour change. It is to make the default less exploitative.</p>
+        <p>Our approach was grounded in <strong>nudge theory</strong>: introduce slight resistance and awareness at the right moments, give users genuine control, and trust them to make better decisions when the interface stops hiding information from them.</p>
+        <p class="callout small"><em>The goal is not to force behaviour change. It is to make the default less exploitative.</em></p>
       </section>
 
       <section id="features">
@@ -172,23 +178,20 @@
         </figure>
         <h3>Time-Spent Indicator</h3>
         <p>A persistent, floating badge showing time spent in-session. It cannot be dismissed — only repositioned. It shifts from grey to orange to red as usage increases, using colour as a pre-attentive signal that doesn't require the user to consciously seek out the information.</p>
-        <figure class="feed-demo feed-demo--row">
-          <div class="feed-row">
-            <div class="feed-phone feed-phone--static">
-              <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><i></i><i></i><i></i></span></div>
-              <img src="../assets/img/brainrot/time-spent-grey.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in grey: 10 minutes in the session.">
-            </div>
-            <div class="feed-phone feed-phone--static">
-              <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><i></i><i></i><i></i></span></div>
-              <img src="../assets/img/brainrot/time-spent-orange.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in orange: 58 minutes 12 seconds in the session.">
-            </div>
-            <div class="feed-phone feed-phone--static">
-              <div class="feed-status"><span>9:41</span><span class="feed-status-icons"><i></i><i></i><i></i></span></div>
-              <img src="../assets/img/brainrot/time-spent-red.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in red: 1 hour 35 minutes in the session.">
-            </div>
-          </div>
-          <figcaption>The badge shifts from grey to orange to red as the session gets longer.</figcaption>
-        </figure>
+        <div class="phone-row phone-row-3">
+          <figure class="shot phone-shot" tabindex="0">
+            <img src="../assets/img/brainrot/time-spent-grey.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in grey: 10 minutes in the session.">
+            <figcaption>Grey: 10 minutes</figcaption>
+          </figure>
+          <figure class="shot phone-shot" tabindex="0">
+            <img src="../assets/img/brainrot/time-spent-orange.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in orange: 58 minutes 12 seconds in the session.">
+            <figcaption>Orange: 58 minutes</figcaption>
+          </figure>
+          <figure class="shot phone-shot" tabindex="0">
+            <img src="../assets/img/brainrot/time-spent-red.jpg" width="375" height="696" loading="lazy" alt="Time-spent badge in red: 1 hour 35 minutes in the session.">
+            <figcaption>Red: 1 h 35 min</figcaption>
+          </figure>
+        </div>
         <h3>Content Filter</h3>
         <p>Users can choose which content types are visible (Posts, Reels, Stories) and filter by category (political content, sensitive material, etc.). Giving users genuine control over their feed is both ethically correct and practically effective at reducing passive, algorithmically-driven consumption.</p>
         <!-- content-filter flows: generated by tools/build_content_filter.py -->
@@ -215,16 +218,21 @@
       <section id="outcome">
         <p class="case-label">05 / Outcome</p>
         <h2>Outcome</h2>
-        <p class="callout">The project was awarded 30/30.</p>
-        <p>More meaningfully, the process demonstrated something I find genuinely important: that psychological knowledge is not just useful context for UX work — it is a precision tool. Understanding why a design pattern works on a neurological level allows you to target interventions with far more accuracy than aesthetic intuition alone.</p>
+        <p class="callout">The project was awarded <strong>30/30</strong>.</p>
+        <p>More meaningfully, the process demonstrated something I find genuinely important: that psychological knowledge is not just useful context for UX work — it is a <em>precision tool</em>. Understanding <em>why</em> a design pattern works on a neurological level allows you to target interventions with far more accuracy than aesthetic intuition alone.</p>
       </section>
 
       <section id="reflection">
         <p class="case-label">06 / Reflection</p>
         <h2>Reflection</h2>
-        <p>What worked: Anchoring every design decision in a specific, named psychological mechanism gave the project unusual coherence. The features didn't feel like a wishlist — they felt like a diagnosis followed by a treatment plan.</p>
-        <p>What I'd explore further: We didn't test any of these features with real users. The critical next step would be a series of A/B tests or think-aloud sessions to understand which interventions actually shift behaviour versus which ones users learn to ignore. Awareness features are particularly susceptible to habituation — the Mirror might be powerful the first time and invisible by week two.</p>
-        <p>The bigger question this project raised for me: At what point does ethical design become paternalistic? Every feature we designed assumes the user wants to use Instagram less. That's not always true. The most interesting design challenge wasn't the features themselves — it was figuring out how to offer genuine control without imposing a particular idea of what "healthy" use looks like.</p>
+        <h3>What worked:</h3>
+        <p>Anchoring every design decision in a specific, named psychological mechanism gave the project unusual coherence. The features didn't feel like a wishlist — they felt like a diagnosis followed by a treatment plan.</p>
+        <h3>What I'd explore further:</h3>
+        <p>We didn't test any of these features with real users. The critical next step would be a series of A/B tests or think-aloud sessions to understand which interventions actually shift behaviour versus which ones users learn to ignore. Awareness features are particularly susceptible to habituation — the Mirror might be powerful the first time and invisible by week two.</p>
+        <h3>The bigger question this project raised for me:</h3>
+        <p>At what point does ethical design become paternalistic? Every feature we designed assumes the user <em>wants</em> to use Instagram less. That's not always true. The most interesting design challenge wasn't the features themselves — it was figuring out how to offer genuine control without imposing a particular idea of what "healthy" use looks like.</p>
+        <p class="tools-note"><em>Tools: Figma (UI review), behavioural psychology literature, nudge theory framework</em><br>
+        <em>Skills demonstrated: behavioral analysis, design pattern critique, ethical design, feature ideation</em></p>
       </section>
 
     </article>
@@ -257,10 +265,10 @@
     </div>
   </footer>
 
-  <script src="../assets/lightbox.js?v=35"></script>
-  <script src="../assets/case.js?v=35"></script>
-  <script src="../assets/sparkles.js?v=35"></script>
-  <script src="../assets/feed-demo.js?v=35"></script>
-  <script src="../assets/flow-demo.js?v=35"></script>
+  <script src="../assets/lightbox.js?v=36"></script>
+  <script src="../assets/case.js?v=36"></script>
+  <script src="../assets/sparkles.js?v=36"></script>
+  <script src="../assets/feed-demo.js?v=36"></script>
+  <script src="../assets/flow-demo.js?v=36"></script>
 </body>
 </html>

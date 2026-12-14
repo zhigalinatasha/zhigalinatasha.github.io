@@ -1245,3 +1245,11 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .cf-pair--single .cf-phone { --w: min(280px, calc(100cqw - 16px)); }
 .cf-pair--single .cf-figure figcaption { max-width: 320px; }
 @media (max-width: 600px) { .cf-pair--single .cf-phone { --w: min(240px, calc(100cqw - 10px)); } }
+
+/* ===== Case figures on a transparent background (Brainrot and Cicerone) ===== */
+.phone-row, .phones, .feed-demo, .cf-pair { background: transparent; }
+.feed-demo, .cf-pair { padding-inline: 0; }
+.case-body ul.point-list { gap: 10px; }
+.case-body ul.point-list em { color: var(--ink); }
+.case-body .tools-note { font-size: 14px; line-height: 1.6; }
+.case-body .callout strong, .case-body .callout em { color: inherit; }
