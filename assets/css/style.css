@@ -933,16 +933,16 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* Layout: a narrower card, text and badge side by side, the badge hangs from the card's top edge */
 .teaser-inner { box-sizing: border-box; width: calc(100% - 2 * var(--pad-x)); max-width: calc(1440px - 2 * var(--pad-x)); margin-inline: auto; justify-content: space-between; gap: 72px; padding: 56px 104px; }
 .teaser-content { max-width: 580px; }
-.badge { --w: 296px; order: -1; margin: -56px 0 0; align-self: flex-start; }
+.badge { --w: 296px; order: -1; margin: -100px 0 0; align-self: flex-start; }
 /* text starts level with the top of the badge's white holder (holder sits 288/455 of the badge width below the card edge) */
 .teaser-inner { align-items: flex-start; }
-.teaser-content { margin-top: calc(296px * 288 / 455 - 56px); }
-@media (max-width: 1100px) { .teaser-content { margin-top: calc(256px * 288 / 455 - 56px); } }
+.teaser-content { margin-top: calc(296px * 288 / 455 - 100px); }
+@media (max-width: 1100px) { .teaser-content { margin-top: calc(256px * 288 / 455 - 100px); } }
 @media (max-width: 1100px) { .teaser-inner { padding-inline: 56px; } .badge { --w: 256px; } }
 @media (max-width: 900px) {
   .teaser-content { margin-top: 0; }
   .teaser-inner { padding: 0 24px 40px; border-radius: 22px; }
-  .badge { --w: min(236px, 68vw); order: -1; align-self: center; margin: 0; }
+  .badge { --w: min(236px, 68vw); order: -1; align-self: center; margin: -30px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .badge-heart, .badge-star, .badge-flower, .badge:hover .badge-layer, .badge.jiggle .badge-layer { animation: none; } }
 
