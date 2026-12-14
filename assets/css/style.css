@@ -887,7 +887,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .badge-heart, .badge-star { z-index: 4; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
 .badge-heart { transform-origin: 46.9% 54.5%; --r: 0deg; }
 .badge-star { transform-origin: 56.3% 54.5%; --r: 0deg; }
-.badge-flower { z-index: 2; width: calc(var(--k) * 200); left: calc(var(--k) * 162); top: calc(var(--k) * 158);
+.badge-flower { z-index: 5; width: calc(var(--k) * 200); left: calc(var(--k) * 162); top: calc(var(--k) * 158);
   transform-origin: 45% 0; --r: -31deg; transform: rotate(var(--r)); filter: drop-shadow(0 5px 5px rgba(0,0,0,.2)); }
 .badge-holder { position: relative; z-index: 1; border-radius: 12px; padding: calc(var(--k) * 78) calc(var(--k) * 26) calc(var(--k) * 26);
   background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(240,242,246,.35));
