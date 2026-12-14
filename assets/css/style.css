@@ -848,3 +848,9 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 
 /* Case product video */
 .case-figure .case-video { display: block; width: 100%; height: auto; border-radius: 6px; background: #ece9f2; }
+
+/* Homepage: Selected Work closer to cards; intro text */
+.work .section-head { margin-bottom: 40px; }
+@media (max-width: 900px) { .work .section-head { margin-bottom: 28px; } }
+.teaser .quote { font-weight: 400; }
+#off-the-clock { scroll-margin-top: 24px; }
