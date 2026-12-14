@@ -854,3 +854,19 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 @media (max-width: 900px) { .work .section-head { margin-bottom: 28px; } }
 .teaser .quote { font-weight: 400; }
 #off-the-clock { scroll-margin-top: 24px; }
+
+/* Homepage: one heading style and one rhythm for every section */
+.section-title, .block-title, .block-title-sm {
+  font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.15; margin-top: 0;
+}
+.work .section-head, .journey-head, .hobbies-head { margin-bottom: 0; }
+.cards, .journey-grid, .mosaic { margin-top: 40px; }
+.work, .teaser, .journey, .hobbies { padding-block: 100px; }
+@media (max-width: 900px) {
+  .section-title, .block-title, .block-title-sm { font-size: 36px; }
+  .cards, .journey-grid, .mosaic { margin-top: 28px; }
+  .work, .teaser, .journey, .hobbies { padding-block: 64px; }
+}
+/* About me on its own band; Journey back on the page background */
+.journey { background: var(--bg); border-top: 1px solid var(--line); }
+.journey .tag { background: var(--bg-soft); }
