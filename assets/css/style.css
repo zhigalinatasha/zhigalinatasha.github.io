@@ -931,9 +931,10 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   100% { transform: rotate(var(--r)); }
 }
 /* Layout: a narrower card, text and badge side by side, the badge hangs from the card's top edge */
-.teaser-inner { box-sizing: border-box; width: calc(100% - 2 * var(--pad-x)); max-width: calc(1440px - 2 * var(--pad-x)); margin-inline: auto; justify-content: center; gap: 72px; padding: 56px 64px; }
-.teaser-content { max-width: 540px; }
-.badge { --w: 236px; order: -1; margin: -56px 0 0; align-self: flex-start; }
+.teaser-inner { box-sizing: border-box; width: calc(100% - 2 * var(--pad-x)); max-width: calc(1440px - 2 * var(--pad-x)); margin-inline: auto; justify-content: space-between; gap: 72px; padding: 56px 104px; }
+.teaser-content { max-width: 580px; }
+.badge { --w: 296px; order: -1; margin: -56px 0 0; align-self: flex-start; }
+@media (max-width: 1100px) { .teaser-inner { padding-inline: 56px; } .badge { --w: 256px; } }
 @media (max-width: 900px) {
   .teaser-inner { padding: 0 24px 40px; border-radius: 22px; }
   .badge { --w: min(236px, 68vw); order: -1; align-self: center; margin: 0; }
