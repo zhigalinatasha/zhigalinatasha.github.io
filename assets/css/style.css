@@ -939,3 +939,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .badge { --w: min(236px, 68vw); order: -1; align-self: center; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .badge-heart, .badge-star, .badge-flower, .badge:hover .badge-layer, .badge.jiggle .badge-layer { animation: none; } }
+
+/* About me card follows the case study cards with the same gap as between card rows */
+.work { padding-bottom: 0; }
+.teaser { padding-top: 88px; }
+@media (max-width: 900px) { .teaser { padding-top: 32px; } }
