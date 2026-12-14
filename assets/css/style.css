@@ -878,15 +878,15 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 /* Clear ID holder on a clip with charms (scaled from a 455px-wide source) */
 .badge { --w: 280px; --k: calc(var(--w) / 455); position: relative; margin: 0 16px 0 0; flex-shrink: 0; width: var(--w);
-  padding-top: calc(var(--k) * 400); }
+  padding-top: calc(var(--k) * 288); }
 .badge-layer { position: absolute; height: auto; pointer-events: none; }
-.badge-hw, .badge-heart, .badge-star { left: calc(var(--k) * 64); top: calc(var(--k) * 10); width: calc(var(--k) * 320); }
-.badge-ring { z-index: 3; width: calc(var(--k) * 30); height: calc(var(--k) * 52); left: calc(50% - var(--k) * 15); top: calc(var(--k) * 398); filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)); }
+.badge-hw, .badge-heart, .badge-star { left: calc(var(--k) * 110); top: calc(var(--k) * 10.6); width: calc(var(--k) * 230.4); }
+.badge-ring { z-index: 3; width: calc(var(--k) * 30); height: calc(var(--k) * 52); left: calc(50% - var(--k) * 15); top: calc(var(--k) * 286); filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)); }
 .badge-hw { z-index: 3; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
 .badge-heart, .badge-star { z-index: 4; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
 .badge-heart { transform-origin: 46.9% 54.5%; --r: 0deg; }
 .badge-star { transform-origin: 56.3% 54.5%; --r: 0deg; }
-.badge-flower { z-index: 2; width: calc(var(--k) * 240); left: calc(var(--k) * 154); top: calc(var(--k) * 218);
+.badge-flower { z-index: 2; width: calc(var(--k) * 200); left: calc(var(--k) * 162); top: calc(var(--k) * 158);
   transform-origin: 45% 0; --r: -31deg; transform: rotate(var(--r)); filter: drop-shadow(0 5px 5px rgba(0,0,0,.2)); }
 .badge-holder { position: relative; z-index: 1; border-radius: 12px; padding: calc(var(--k) * 78) calc(var(--k) * 26) calc(var(--k) * 26);
   background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(240,242,246,.35));
