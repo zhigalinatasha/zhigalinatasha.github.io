@@ -845,3 +845,6 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* Homepage photo tiles open in the viewer; the flexible tile is cropped from the top */
 .mosaic .tile.zoomable { cursor: zoom-in; }
 .mosaic .tile[data-flex="top"] > img { object-position: center bottom; }
+
+/* Case product video */
+.case-figure .case-video { display: block; width: 100%; height: auto; border-radius: 6px; background: #ece9f2; }
