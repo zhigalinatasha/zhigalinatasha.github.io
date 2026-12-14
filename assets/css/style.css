@@ -876,47 +876,56 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   padding: 72px 72px 64px;
   box-shadow: 0 20px 50px -30px rgba(40, 30, 60, .25);
 }
-.badge { position: relative; margin: 0 24px 0 0; flex-shrink: 0; width: 290px; padding-top: 140px;
-  transform-origin: 50% -120px; transform: rotate(1.5deg); transition: transform .7s cubic-bezier(.3,1.6,.5,1); }
-.badge:hover { transform: rotate(-1.5deg); }
-.badge-strap {
-  position: absolute; left: 50%; bottom: calc(100% - 46px); width: 48px; z-index: 6; height: 600px; transform: translateX(-50%);
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, #a9abaf, #d5d6d9 30%, #c6c7ca 70%, #a3a5a9);
-  box-shadow: inset 0 -8px 10px -6px rgba(0,0,0,.25);
-}
-.badge-clasp { position: absolute; left: calc(50% - 47px); top: 18px; z-index: 5; width: 76px; height: auto;
-  filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
-.badge-charm { position: absolute; z-index: 4; height: auto; transform-origin: 50% 3%; transform: rotate(var(--r));
-  filter: drop-shadow(0 6px 6px rgba(0,0,0,.22)); animation: charm-sway 5s ease-in-out infinite alternate; }
-.charm-star { width: 112px; left: calc(50% - 74px); top: 40px; --r: 14deg; }
-.charm-flower { width: 104px; left: calc(50% - 50px); top: 44px; --r: -24deg; animation-delay: -2.2s; }
-@keyframes charm-sway { from { transform: rotate(var(--r)); } to { transform: rotate(calc(var(--r) * .6)); } }
-.badge:hover .charm-star, .badge.jiggle .charm-star { animation: charm-jiggle 1.4s ease-out; }
-.badge:hover .charm-flower, .badge.jiggle .charm-flower { animation: charm-jiggle 1.6s ease-out .05s; }
+/* Clear ID holder on a clip with charms (scaled from a 455px-wide source) */
+.badge { --w: 280px; --k: calc(var(--w) / 455); position: relative; margin: 0 16px 0 0; flex-shrink: 0; width: var(--w);
+  padding-top: calc(var(--k) * 378); }
+.badge-layer { position: absolute; height: auto; pointer-events: none; }
+.badge-hw, .badge-heart, .badge-star { left: calc(var(--k) * 70); top: calc(var(--k) * 10); width: calc(var(--k) * 320); }
+.badge-hw { z-index: 3; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.badge-heart, .badge-star { z-index: 4; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
+.badge-heart { transform-origin: 46.9% 54.5%; --r: 0deg; }
+.badge-star { transform-origin: 56.3% 54.5%; --r: 0deg; }
+.badge-flower { z-index: 2; width: calc(var(--k) * 150); left: calc(var(--k) * 196); top: calc(var(--k) * 196);
+  transform-origin: 51% 2%; --r: -34deg; transform: rotate(var(--r)); filter: drop-shadow(0 5px 5px rgba(0,0,0,.2)); }
+.badge-holder { position: relative; z-index: 1; border-radius: 12px; padding: calc(var(--k) * 78) calc(var(--k) * 26) calc(var(--k) * 26);
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(240,242,246,.35));
+  border: 1px solid rgba(160, 165, 175, .55);
+  box-shadow: inset 0 0 0 calc(var(--k) * 7) rgba(255,255,255,.55), inset 0 0 0 calc(var(--k) * 8) rgba(160,165,175,.35), 0 26px 40px -26px rgba(20,20,40,.4); }
+/* zip line and punched holes along the top strip */
+.badge-holder::before { content: ""; position: absolute; left: calc(var(--k) * 8); right: calc(var(--k) * 8); top: calc(var(--k) * 62); height: calc(var(--k) * 6);
+  border-block: 1px solid rgba(160,165,175,.45); background: rgba(255,255,255,.6); }
+.badge-holder::after { content: ""; position: absolute; inset: calc(var(--k) * 26) 0 auto; height: calc(var(--k) * 26);
+  background: radial-gradient(circle, #fff 58%, rgba(150,155,165,.7) 62%, transparent 68%) no-repeat,
+              radial-gradient(circle, #fff 58%, rgba(150,155,165,.7) 62%, transparent 68%) no-repeat;
+  background-size: calc(var(--k) * 34) calc(var(--k) * 34);
+  background-position: calc(var(--k) * 84) center, calc(100% - var(--k) * 84) center;
+  pointer-events: none; }
+.badge-insert { position: relative; background: #fff; border-radius: 4px; padding: calc(var(--k) * 18) calc(var(--k) * 18) calc(var(--k) * 22); }
+.badge-insert::before { content: ""; position: absolute; left: 50%; top: calc(var(--k) * -52); width: calc(var(--k) * 84); height: calc(var(--k) * 24);
+  transform: translateX(-50%); border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(160,165,175,.6); }
+.badge-photo { display: block; width: 100%; aspect-ratio: 4 / 4.6; height: auto; object-fit: cover; object-position: 50% 20%; border-radius: 2px; }
+.badge-name { display: block; margin: 14px 2px 0; font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--ink); }
+.badge-sleeve { position: absolute; inset: calc(var(--k) * 70) 0 0; border-radius: 0 0 12px 12px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,.38) 44%, rgba(255,255,255,.08) 52%, transparent 60%),
+              linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%); }
+/* gentle idle sway; jiggle on hover or tap */
+.badge-heart, .badge-star, .badge-flower { animation: charm-sway 4.5s ease-in-out infinite alternate; }
+.badge-star { animation-delay: -1.5s; } .badge-flower { animation-delay: -3s; }
+@keyframes charm-sway { from { transform: rotate(calc(var(--r) - 2deg)); } to { transform: rotate(calc(var(--r) + 2deg)); } }
+.badge:hover .badge-heart, .badge.jiggle .badge-heart { animation: charm-jiggle 1.4s ease-out; }
+.badge:hover .badge-star, .badge.jiggle .badge-star { animation: charm-jiggle 1.5s ease-out .06s; }
+.badge:hover .badge-flower, .badge.jiggle .badge-flower { animation: charm-jiggle 1.7s ease-out .03s; }
 @keyframes charm-jiggle {
   0%   { transform: rotate(var(--r)); }
-  12%  { transform: rotate(calc(var(--r) + 22deg)); }
-  27%  { transform: rotate(calc(var(--r) - 17deg)); }
-  42%  { transform: rotate(calc(var(--r) + 11deg)); }
-  57%  { transform: rotate(calc(var(--r) - 7deg)); }
-  72%  { transform: rotate(calc(var(--r) + 4deg)); }
-  86%  { transform: rotate(calc(var(--r) - 2deg)); }
+  12%  { transform: rotate(calc(var(--r) + 20deg)); }
+  27%  { transform: rotate(calc(var(--r) - 16deg)); }
+  42%  { transform: rotate(calc(var(--r) + 10deg)); }
+  57%  { transform: rotate(calc(var(--r) - 6deg)); }
+  72%  { transform: rotate(calc(var(--r) + 3deg)); }
   100% { transform: rotate(var(--r)); }
 }
-.badge-card {
-  position: relative; background: linear-gradient(160deg, #ededeb, #dededc);
-  border-radius: 16px; padding: 46px 16px 18px;
-  box-shadow: 0 30px 40px -24px rgba(20, 20, 30, .45), inset 0 1px 0 rgba(255,255,255,.7);
-}
-.badge-hole { position: absolute; left: 50%; top: 14px; width: 18px; height: 18px; border-radius: 50%; transform: translateX(-50%);
-  background: #fff; box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
-.badge-photo { display: block; width: 100%; aspect-ratio: 4 / 4.6; height: auto; object-fit: cover; object-position: 50% 20%; border-radius: 8px; }
-.badge-name { display: block; margin: 16px 2px 2px; font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--ink); }
 @media (max-width: 900px) {
   .teaser-inner { padding: 0 24px 40px; border-radius: 22px; }
-  .badge { order: -1; align-self: center; margin: 0; width: min(270px, 78%); }
+  .badge { --w: min(260px, 74vw); order: -1; align-self: center; margin: 24px 0 0; }
 }
-@media (prefers-reduced-motion: reduce) { .badge, .badge:hover { transition: none; transform: none; } .badge-charm, .badge:hover .badge-charm { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .badge-heart, .badge-star, .badge-flower, .badge:hover .badge-layer, .badge.jiggle .badge-layer { animation: none; } }

@@ -185,6 +185,6 @@
     badge.classList.add('jiggle');
   });
   badge.addEventListener('animationend', function (e) {
-    if (e.target.classList.contains('charm-flower')) badge.classList.remove('jiggle');
+    if (e.target.classList.contains('badge-flower')) badge.classList.remove('jiggle');
   });
 })();
