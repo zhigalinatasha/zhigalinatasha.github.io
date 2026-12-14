@@ -880,7 +880,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .badge { --w: 280px; --k: calc(var(--w) / 455); position: relative; margin: 0 16px 0 0; flex-shrink: 0; width: var(--w);
   padding-top: calc(var(--k) * 288); }
 .badge-layer { position: absolute; height: auto; pointer-events: none; }
-.badge-hw, .badge-heart, .badge-star { left: calc(var(--k) * 110); top: calc(var(--k) * 10.6); width: calc(var(--k) * 230.4); }
+.badge-ribbon { z-index: 3; overflow: visible; height: auto; aspect-ratio: 320 / 420; left: calc(var(--k) * 110); top: calc(var(--k) * 10.6); width: calc(var(--k) * 230.4); filter: drop-shadow(0 2px 3px rgba(40,30,60,.18)); }
+.badge-ribbon, .badge-hw, .badge-heart, .badge-star { left: calc(var(--k) * 110); top: calc(var(--k) * 10.6); width: calc(var(--k) * 230.4); }
 .badge-ring { z-index: 3; width: calc(var(--k) * 30); height: calc(var(--k) * 52); left: calc(50% - var(--k) * 15); top: calc(var(--k) * 286); filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)); }
 .badge-hw { z-index: 3; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
 .badge-heart, .badge-star { z-index: 4; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
