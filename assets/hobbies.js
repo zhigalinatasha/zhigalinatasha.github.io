@@ -174,3 +174,17 @@
   var raf;
   window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
 })();
+
+// Badge keychains: jiggle on tap (touch screens have no hover)
+(function () {
+  var badge = document.querySelector('.badge');
+  if (!badge) return;
+  badge.addEventListener('click', function () {
+    badge.classList.remove('jiggle');
+    void badge.offsetWidth;
+    badge.classList.add('jiggle');
+  });
+  badge.addEventListener('animationend', function (e) {
+    if (e.target.classList.contains('charm-flower')) badge.classList.remove('jiggle');
+  });
+})();
