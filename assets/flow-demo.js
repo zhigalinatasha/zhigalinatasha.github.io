@@ -62,7 +62,6 @@
     },
     reset: function () {
       this.initial.forEach(function (p) { p[0].className = p[1]; });
-      this.phone.querySelectorAll('.cf-radio-dot').forEach(function (d) { d.style.transform = ''; });
       this.phone.querySelectorAll('.cf-content, .cf-screen').forEach(function (c) {
         c.getAnimations().forEach(function (a) { a.cancel(); });
       });
@@ -88,15 +87,18 @@
       var from = this.screens[this.current], next = this.screens[to];
       next.classList.add('is-active');
       next.style.zIndex = push ? 2 : 1; from.style.zIndex = push ? 1 : 2;
-      var o = { duration: 420, easing: EASE };
+      var o = { duration: 420, easing: EASE, fill: 'forwards' }, t = this.token;
       var a = push
         ? [next.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], o),
            from.animate([{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(-28%)', filter: 'brightness(.9)' }], o)]
         : [next.animate([{ transform: 'translateX(-28%)', filter: 'brightness(.9)' }, { transform: 'none', filter: 'brightness(1)' }], o),
            from.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], o)];
-      await this.wait(440);
+      // hide the old screen in the same frame the slide ends, so it never flashes back
+      try { await Promise.all(a.map(function (x) { return x.finished; })); } catch (e) { throw 'stop'; }
+      if (t !== this.token) throw 'stop';
       this.show(to);
       next.style.zIndex = ''; from.style.zIndex = '';
+      a.forEach(function (x) { x.cancel(); });
     },
     push: function (id) { return this.slide(id, true); },
     pop: function (id) { return this.slide(id, false); },
@@ -111,9 +113,7 @@
     },
     toggle: function (id) { this.el('[data-id="' + id + '"]').classList.toggle('is-on'); },
     radio: function (i) {
-      var u = this.u(), rings = this.phone.querySelectorAll('.cf-radio');
-      rings.forEach(function (r) { r.classList.toggle('is-sel', +r.dataset.i === i); });
-      this.el('.cf-radio-dot').style.transform = 'translateY(' + (i * 40 * u) + 'px)';
+      this.phone.querySelectorAll('.cf-radio').forEach(function (r) { r.classList.toggle('is-sel', +r.dataset.i === i); });
     },
     seg: function (id, i) {
       this.el('[data-id="' + id + '"]').querySelectorAll('span').forEach(function (s, k) { s.classList.toggle('is-sel', k === i); });

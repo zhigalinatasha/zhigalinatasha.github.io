@@ -59,7 +59,7 @@ flow1 = phone("functionalities",
                   screen("number", "cf-number-of-reels",
                          "".join(f'<span class="ov cf-radio{" is-sel" if i == 0 else ""}" data-i="{i}" {box(329, cy - 11, 22, 22)}></span>'
                                  for i, cy in enumerate([176, 216, 256, 296, 336, 376]))
-                         + f'<span class="ov cf-radio-dot" {box(335, 171, 10, 10)}></span>'),
+),
                   screen("timelimit", "cf-time-limit-reels"),
               ],
               "Functionalities: switching parts of Reels off and capping how many Reels a day.")

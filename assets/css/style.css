@@ -845,14 +845,19 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   transition: transform .28s cubic-bezier(.3,.7,.4,1);
 }
 .cf-tgl.is-on::after { transform: translateX(calc(var(--u) * 21)); }
-/* radio list: rings + one dot that travels to the new option */
+/* radio list: the dot fades out of the old option and pops into the new one */
 .cf-radio { border-radius: 50%; background: #fff; }
 .cf-radio::after {
   content: ""; position: absolute; inset: calc(var(--u) * 1); border-radius: 50%;
   border: calc(var(--u) * 2) solid #49454f; transition: border-color .25s ease;
 }
 .cf-radio.is-sel::after { border-color: #0b6ed3; }
-.cf-radio-dot { border-radius: 50%; background: #0b6ed3; transition: transform .5s cubic-bezier(.45,0,.2,1); }
+.cf-radio::before {
+  content: ""; position: absolute; inset: calc(var(--u) * 6); border-radius: 50%;
+  background: #0b6ed3; transform: scale(0); opacity: 0;
+  transition: transform .15s ease-in, opacity .15s ease-in;
+}
+.cf-radio.is-sel::before { transform: none; opacity: 1; transition: transform .25s cubic-bezier(.3,1.5,.5,1) .12s, opacity .2s ease .12s; }
 .cf-value {
   background: #fff; color: #6f7680; text-align: right; padding-right: calc(var(--u) * 7);
   font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 20);
