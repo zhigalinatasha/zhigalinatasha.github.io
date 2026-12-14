@@ -908,8 +908,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .badge-name { display: flex; align-items: flex-end; gap: 8px; margin: 16px 2px 2px; }
 .badge-label { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #6d6f75; padding-bottom: 3px; }
 .badge-line { position: relative; flex: 1; height: 30px; border-bottom: 1.5px solid #8d9096; }
-.badge-hand { position: absolute; left: 6px; bottom: -4px; font-family: "Permanent Marker", "Marker Felt", "Comic Sans MS", cursive;
-  font-size: 26px; line-height: 1; color: #23232a; transform: rotate(-4deg); transform-origin: left bottom; white-space: nowrap; }
+.badge-hand { position: absolute; left: 6px; bottom: -6px; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 600;
+  font-size: 34px; line-height: 1; color: #23232a; transform: rotate(-4deg); transform-origin: left bottom; white-space: nowrap; }
 .badge-sleeve { position: absolute; inset: calc(var(--k) * 70) 0 0; border-radius: 0 0 12px 12px; pointer-events: none;
   background: linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,.38) 44%, rgba(255,255,255,.08) 52%, transparent 60%),
               linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%); }
