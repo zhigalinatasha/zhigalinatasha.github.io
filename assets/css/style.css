@@ -964,14 +964,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 
 /* Heading starts level with the top of the photo; slightly larger text */
-.teaser-content { margin-top: calc(340px * 384 / 455 - 118px); max-width: 620px; }
+.teaser-content { margin-top: calc(340px * 384 / 455 - 118px); max-width: 660px; }
 @media (max-width: 1100px) { .teaser-content { margin-top: calc(280px * 384 / 455 - 103px); } }
-.teaser .quote { font-size: 36px; line-height: 1.25; }
-.teaser .body-text { font-size: 18px; line-height: 1.6; }
-.teaser .arrow-link { font-size: 17px; }
+.teaser .quote { font-size: 40px; line-height: 1.2; }
+.teaser .body-text { font-size: 20px; line-height: 1.6; }
+.teaser .arrow-link { font-size: 18px; }
 @media (max-width: 900px) {
   .teaser-content { margin-top: 0; }
-  .teaser .quote { font-size: 28px; }
-  .teaser .body-text { font-size: 17px; }
-  .teaser .arrow-link { font-size: 16px; }
+  .teaser .quote { font-size: 30px; }
+  .teaser .body-text { font-size: 18px; }
+  .teaser .arrow-link { font-size: 17px; }
 }
