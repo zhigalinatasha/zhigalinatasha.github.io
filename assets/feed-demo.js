@@ -11,7 +11,7 @@
       classes.forEach(function (c) { phone.classList.remove(c); });
       if (cls) phone.classList.add(cls);
     }
-    if (reduce) { set(classes[classes.length - 2]); return; }
+    if (reduce) { set(classes.filter(function (c) { return c !== 'is-fading'; }).pop()); return; }
 
     var timers = [], running = false;
     function cycle() {
