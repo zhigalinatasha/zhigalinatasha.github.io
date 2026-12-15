@@ -1005,3 +1005,25 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .footer-left { justify-content: flex-start; gap: 14px; }
 .footer-title { font-size: 28px; line-height: 1; margin-top: -4px; }
 .footer-left p:last-child { font-size: 15px; line-height: 1.4; }
+
+/* ===== Homepage design-system pass =====
+   Type scale: display 64 · h2 44 · h3 28 · lead 24 · body-l 20 · body 16 · small 14 · caption 12
+   One serif (Gambetta) for every heading, one sans (Geist) for text, Caveat only for the handwritten name.
+   Section rhythm: 100px between sections (64px on phones), 40px from a section title to its content. */
+.teaser .quote, .footer-title { font-family: var(--serif); font-variation-settings: normal; }
+.teaser .quote { font-weight: 700; font-size: 44px; line-height: 1.15; }
+.footer-title { font-weight: 700; font-size: 28px; line-height: 1.15; margin-top: 0; }
+.footer-left p:last-child { font-size: 16px; line-height: 1.5; }
+/* one size for text links and buttons */
+.arrow-link, .teaser .arrow-link, .btn { font-size: 16px; }
+/* one style for small uppercase labels */
+.j-heading, .footer-col h3 { font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+/* dates read the same in Experience and Education */
+.edu-card .j-years { font-size: 14px; }
+/* About and Journey share a background: one section gap between them, not two */
+.teaser-inner { padding-bottom: 0; }
+@media (max-width: 900px) {
+  .teaser .quote { font-size: 36px; }
+  .teaser .arrow-link, .arrow-link, .btn { font-size: 16px; }
+  .teaser .body-text { font-size: 18px; }
+}
