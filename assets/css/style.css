@@ -1253,3 +1253,14 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .case-body ul.point-list em { color: var(--ink); }
 .case-body .tools-note { font-size: 14px; line-height: 1.6; }
 .case-body .callout strong, .case-body .callout em { color: inherit; }
+
+/* Overview: The Mirror and Content Filter animations side by side, equal heights */
+.hero-demos { display: flex; justify-content: center; align-items: flex-end; gap: 40px; margin-top: 8px; }
+.hero-demos .feed-demo, .hero-demos .cf-figure { padding: 0; background: transparent; }
+.hero-demos .feed-phone { --w: 252px; }   /* 700/375 of the width tall */
+.hero-demos .cf-phone { --w: 217px; }     /* 812/375 of the width tall: same height */
+@media (max-width: 600px) {
+  .hero-demos { gap: 14px; }
+  .hero-demos .feed-phone { --w: 160px; border-width: 5px; border-radius: 26px; }
+  .hero-demos .cf-phone { --w: 138px; border-width: 5px; }
+}

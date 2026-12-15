@@ -1,4 +1,4 @@
-"""Generates the Content Filter phone-flow markup in cases/brainrot-police.html.
+"""Generates the Content Filter phone-flow markup (the copy in the Overview section is not regenerated: update it by hand) in cases/brainrot-police.html.
 
 Coordinates are in the 375x812 design space of the screenshots. Overlays sit on top of
 the screenshot and redraw the controls that change during the animation.
