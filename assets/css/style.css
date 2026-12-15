@@ -970,7 +970,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   /* camera is off until the is-camera phase: a placeholder shows, never the photo */
 }
 .cam-feed, .cam-head, .cam-nose {
-  background-image: url(../img/brainrot/mirror-feed.jpg);
+  background-image: url(../img/brainrot/mirror-feed.jpg?v=40);
   background-size: calc(var(--u) * 375) auto;
 }
 .cam-feed {
