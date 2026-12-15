@@ -990,33 +990,13 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .teaser-content { margin-top: calc(280px * 288 / 455 - 96px); }
 }
 
-/* Footer: contacts only, edges on the page grid, lower band */
-.site-footer { padding: 40px var(--pad-x) 40px; }
+/* Footer: edges on the page grid (same as the header and cards); Email copies on click */
+.site-footer { padding-inline: var(--pad-x); }
 .footer-top { box-sizing: border-box; max-width: calc(1440px - 2 * var(--pad-x)); margin-inline: auto; }
-.footer-right { width: 100%; justify-content: space-between; gap: 48px; }
-.footer-right .footer-col:last-child { text-align: right; align-items: flex-end; }
-@media (max-width: 900px) {
-  .site-footer { padding: 32px var(--pad-x); }
-}
-@media (max-width: 600px) {
-  .footer-right { flex-direction: column; gap: 24px; }
-  .footer-right .footer-col:last-child { text-align: left; align-items: flex-start; }
-}
-
-/* Footer: one quiet row of links on the right, no divider */
-.site-footer { border-top: 0; padding: 48px var(--pad-x) 56px; }
-.footer-links { flex: 1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 48px; }
-.footer-links a { position: relative; font-size: 18px; color: var(--muted); transition: color .2s; }
-.footer-links a:hover, .footer-links a:focus-visible { color: var(--ink); }
-.copy-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
-  padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; line-height: 1; white-space: nowrap;
+.footer-title { font-weight: 700; }
+.copy-email { position: relative; }
+.copy-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px);
+  padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; line-height: 1; white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .copy-email:hover .copy-tip, .copy-email:focus-visible .copy-tip, .copy-email.copied .copy-tip { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 900px) {
-  .site-footer { padding: 32px var(--pad-x) 40px; }
-  .footer-links { gap: 32px; }
-  .footer-links a { font-size: 16px; }
-}
-@media (max-width: 600px) {
-  .footer-links { justify-content: flex-start; }
-}
+@media (max-width: 900px) { .site-footer { padding-inline: var(--pad-x); } }
