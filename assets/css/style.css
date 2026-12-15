@@ -1264,3 +1264,20 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .hero-demos .feed-phone { --w: 160px; border-width: 5px; border-radius: 26px; }
   .hero-demos .cf-phone { --w: 138px; border-width: 5px; }
 }
+
+/* Overview pair: both phones the same width and the same shape (the Mirror screen is made as tall as the settings screen) */
+.hero-demos .feed-phone, .hero-demos .cf-phone { --w: 240px; }
+.hero-demos .feed-phone--mirror { height: calc(var(--u) * 812); border-radius: calc(var(--u) * 52); }
+.hero-demos .feed-phone--mirror.is-scrolling .feed-track { animation-name: mirror-scroll-tall; }
+.hero-demos .feed-phone--mirror.is-camera .feed-track,
+.hero-demos .feed-phone--mirror.is-live .feed-track { transform: translateY(calc(var(--u) * -505)); }
+@keyframes mirror-scroll-tall {
+  0%   { transform: translateY(0); }
+  38%  { transform: translateY(calc(var(--u) * -260)); }
+  50%  { transform: translateY(calc(var(--u) * -260)); }
+  92%  { transform: translateY(calc(var(--u) * -520)); }
+  100% { transform: translateY(calc(var(--u) * -505)); }
+}
+@media (max-width: 600px) {
+  .hero-demos .feed-phone, .hero-demos .cf-phone { --w: 148px; border-width: 5px; }
+}
