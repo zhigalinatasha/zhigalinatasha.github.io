@@ -1000,3 +1000,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .copy-email:hover .copy-tip, .copy-email:focus-visible .copy-tip, .copy-email.copied .copy-tip { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 900px) { .site-footer { padding-inline: var(--pad-x); } }
+/* Footer left block spans the same height as the contact columns: title level with the column labels, text level with the last links */
+.footer-top { align-items: stretch; }
+.footer-left { justify-content: flex-start; gap: 14px; }
+.footer-title { font-size: 28px; line-height: 1; margin-top: -4px; }
+.footer-left p:last-child { font-size: 15px; line-height: 1.4; }
