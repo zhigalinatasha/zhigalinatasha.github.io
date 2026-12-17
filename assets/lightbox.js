@@ -41,6 +41,7 @@
   }
 
   if (body) body.querySelectorAll('img').forEach(function (el) {
+    if (el.closest('[data-feed-demo], [data-flow]')) return; // frames of an animation, not a picture
     el.classList.add('zoomable');
     var fig = el.closest('figure');
     var caption = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : '';
