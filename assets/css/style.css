@@ -1315,3 +1315,10 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .case-body .cf-phone { --w: 148px; border-width: 5px; }
   .case-body .feed-row { gap: 12px; }
 }
+/* Time-spent screens: three in one row, smaller than the other mockups */
+.case-body .feed-row { flex-wrap: nowrap; gap: 20px; }
+.case-body .feed-row .feed-phone--static { --w: min(190px, calc((100cqw - 40px - 48px) / 3)); }
+@media (max-width: 600px) {
+  .case-body .feed-row { gap: 8px; }
+  .case-body .feed-row .feed-phone--static { --w: calc((100cqw - 16px - 30px) / 3); }
+}
