@@ -1553,3 +1553,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
    regular weight like the name at the top, a little smaller */
 .section-title, .block-title { font-weight: 400; font-size: 38px; line-height: 1.15; }
 @media (max-width: 900px) { .section-title, .block-title { font-size: 32px; } }
+.section-title, .block-title { font-weight: 600; }
+/* a little more air before each section */
+.work, .journey, .hobbies { padding-top: 124px; }
+@media (max-width: 900px) { .work, .journey, .hobbies { padding-top: 76px; } }
