@@ -141,6 +141,20 @@
     }
     var byEl = new Map(items.map(function (x) { return [x.el, x]; }));
     var res = pack(order.map(function (el) { return byEl.get(el); }), cols, colW, gap);
+    // data-stack-swap: two tiles stacked right on top of each other in one
+    // column trade places; their heights stay, so the column keeps its length
+    var stacks = {};
+    res.placed.forEach(function (it) { var g = it.t.el.dataset.stackSwap; if (g) (stacks[g] = stacks[g] || []).push(it); });
+    Object.keys(stacks).forEach(function (g) {
+      var pr = stacks[g];
+      if (pr.length !== 2 || pr[0].col !== pr[1].col || pr[0].w !== pr[1].w) return;
+      pr.sort(function (a, b) { return a.top - b.top; });
+      var up = pr[0], low = pr[1], upH = up.hNat + up.ext;
+      if (Math.abs(up.top + upH + gap - low.top) > 1) return;   // only direct neighbours
+      var top = up.top;
+      low.top = top;
+      up.top = top + low.hNat + low.ext + gap;
+    });
     grid.classList.add('js-packed');
     res.placed.forEach(function (it) {
       var s = it.t.el.style;
