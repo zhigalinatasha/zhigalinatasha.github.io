@@ -1268,9 +1268,9 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* Overview pair: both phones the same width and the same shape (the Mirror screen is made as tall as the settings screen) */
 .hero-demos .feed-phone, .hero-demos .cf-phone { --w: 240px; }
 .hero-demos .feed-phone--mirror { height: calc(var(--u) * 812); border-radius: calc(var(--u) * 52); }
-.hero-demos .feed-phone--mirror.is-scrolling .feed-track { animation-name: mirror-scroll-tall; }
-.hero-demos .feed-phone--mirror.is-camera .feed-track,
-.hero-demos .feed-phone--mirror.is-live .feed-track { transform: translateY(calc(var(--u) * -505)); }
+.case-body .feed-phone--mirror.is-scrolling .feed-track { animation-name: mirror-scroll-tall; }
+.case-body .feed-phone--mirror.is-camera .feed-track,
+.case-body .feed-phone--mirror.is-live .feed-track { transform: translateY(calc(var(--u) * -505)); }
 @keyframes mirror-scroll-tall {
   0%   { transform: translateY(0); }
   38%  { transform: translateY(calc(var(--u) * -260)); }
@@ -1280,4 +1280,38 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 @media (max-width: 600px) {
   .hero-demos .feed-phone, .hero-demos .cf-phone { --w: 148px; border-width: 5px; }
+}
+
+/* ===== One phone mockup size for the whole case (the overview pair is the reference) =====
+   240px wide, iPhone screen proportions (375×812), 8px frame; 148px and a 5px frame on phones. */
+.case-body .feed-phone,
+.case-body .cf-phone {
+  --w: 240px;
+  height: calc(var(--u) * 812);
+  border-width: 8px;
+  border-radius: calc(var(--u) * 52);
+}
+/* Reworked scroll: the taller screen ends its scroll a little earlier */
+.case-body .feed-phone:not(.feed-phone--mirror):not(.feed-phone--static).is-scrolling .feed-track { animation-name: feed-scroll-tall; }
+.case-body .feed-phone:not(.feed-phone--mirror):not(.feed-phone--static).is-loading .feed-track,
+.case-body .feed-phone:not(.feed-phone--mirror):not(.feed-phone--static).is-done .feed-track { transform: translateY(calc(var(--u) * -768)); }
+@keyframes feed-scroll-tall {
+  0%   { transform: translateY(0); }
+  38%  { transform: translateY(calc(var(--u) * -400)); }
+  50%  { transform: translateY(calc(var(--u) * -400)); }
+  92%  { transform: translateY(calc(var(--u) * -783)); }
+  100% { transform: translateY(calc(var(--u) * -768)); }
+}
+/* Time-spent screens: same phone, home indicator under the screenshot; the row wraps */
+.case-body .feed-phone--static::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * 9);
+  width: calc(var(--u) * 134); height: calc(var(--u) * 5); margin-left: calc(var(--u) * -67);
+  border-radius: 99px; background: #1c1c1c;
+}
+.case-body .feed-row { flex-wrap: wrap; gap: 24px; }
+.case-body .cf-figure figcaption, .case-body .feed-demo figcaption { max-width: 300px; }
+@media (max-width: 600px) {
+  .case-body .feed-phone,
+  .case-body .cf-phone { --w: 148px; border-width: 5px; }
+  .case-body .feed-row { gap: 12px; }
 }
