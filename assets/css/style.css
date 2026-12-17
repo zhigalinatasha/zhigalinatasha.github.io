@@ -1486,3 +1486,39 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* A link in the project facts that should be noticed (e.g. the live product) */
 .facts .fact-link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
 .facts .fact-link:hover, .facts .fact-link:focus-visible { color: var(--accent); }
+
+/* Header: the section you are on reads bold */
+.nav a[aria-current] { color: var(--ink); font-weight: 600; }
+
+/* Hobby photos: first row and a peek at the second; the rest opens with "See more" */
+.mosaic-wrap { position: relative; margin-top: 40px; max-height: var(--collapsed-h, 640px); overflow: hidden; transition: max-height .6s ease; }
+.mosaic-wrap .mosaic { margin-top: 0; }
+.mosaic-wrap::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; max-height: 260px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(247,250,246,0) 0%, rgba(247,250,246,.75) 55%, var(--bg) 100%); transition: opacity .4s; }
+.mosaic-wrap.is-open::after { opacity: 0; }
+.mosaic-more { display: flex; align-items: center; gap: 6px; margin: -8px auto 0; position: relative; z-index: 1;
+  padding: 10px 20px; border: 1px solid var(--line); border-radius: 100px; background: #fff;
+  font: 600 15px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.mosaic-more:hover { background: var(--ink); color: #fff; }
+.mosaic-more-arrow { transition: transform .3s; }
+.mosaic-more[aria-expanded="true"] { margin-top: 24px; }
+.mosaic-more[aria-expanded="true"] .mosaic-more-arrow { transform: rotate(180deg); }
+@media (max-width: 900px) { .mosaic-wrap { margin-top: 28px; } }
+
+/* Less space between the footer line and "Let's connect." */
+.site-footer { padding-top: 48px; }
+@media (max-width: 900px) { .site-footer { padding-top: 36px; } }
+
+/* Case studies: back to the top of the case */
+.case-top { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 2px; padding: 6px 9px; border: 0; border-radius: 5px;
+  background: none; font: 600 12px/1 var(--sans); color: var(--accent); cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .25s, transform .25s, visibility .25s, background .2s; }
+.case-top:hover { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); }
+.case-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.case-top-float { display: none; }
+@media (max-width: 1000px) {
+  .case-top-float { display: grid; place-items: center; position: fixed; left: 16px; bottom: 20px; z-index: 40; width: 44px; height: 44px; padding: 0;
+    border-radius: 50%; background: #fff; border: 1px solid var(--accent-line); box-shadow: 0 6px 18px -8px rgba(30,30,40,.35); font-size: 18px; }
+  .case-top-float:hover { background: var(--accent-soft); }
+}
+@media (prefers-reduced-motion: reduce) { .mosaic-wrap, .case-top { transition: none; } }
