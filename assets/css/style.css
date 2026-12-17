@@ -1544,8 +1544,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .case-top-arrow { font-size: 22px; }
 }
 
-/* Reading time: a pill under the case title, a quiet line on the home cards */
+/* Reading time: a pill under the case title */
 .read-time-icon { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .case-body .read-time { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: -4px 0 2px;
   padding: 6px 12px; border-radius: 100px; background: var(--accent-soft); color: var(--accent); font: 600 13px/1 var(--sans); }
-.card-read { display: flex; align-items: center; gap: 4px; margin-top: 8px; font: 500 11px/1 var(--sans); color: var(--muted); }
