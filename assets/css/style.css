@@ -1482,3 +1482,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .case-body .feed-row { gap: 8px; }
   .case-body .feed-row .feed-phone--static { --w: calc((100cqw - 16px - 30px) / 3); }
 }
+
+/* A link in the project facts that should be noticed (e.g. the live product) */
+.facts .fact-link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.facts .fact-link:hover, .facts .fact-link:focus-visible { color: var(--accent); }
