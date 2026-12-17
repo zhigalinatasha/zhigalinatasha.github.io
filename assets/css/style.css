@@ -1530,3 +1530,16 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* "About" in the header lands on the About me band, just below the sticky header */
 #about { scroll-margin-top: 89px; }
 @media (max-width: 900px) { #about { scroll-margin-top: 106px; } }
+
+/* Back to top: larger floating button on the right */
+.case-top { position: fixed; right: 32px; bottom: 32px; z-index: 40; margin: 0; align-self: auto;
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 100px;
+  background: #fff; border: 1px solid var(--accent-line); box-shadow: 0 10px 24px -12px rgba(30,30,40,.35);
+  font: 600 16px/1 var(--sans); color: var(--accent); }
+.case-top:hover { background: var(--accent-soft); }
+.case-top-arrow { font-size: 18px; }
+@media (max-width: 1000px) {
+  .case-top { right: 16px; bottom: 20px; width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .case-top-text { display: none; }
+  .case-top-arrow { font-size: 22px; }
+}

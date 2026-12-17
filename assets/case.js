@@ -18,7 +18,7 @@
   });
 })();
 
-// "Back to top": appears in the left sidebar (and as a round button on phones)
+// "Back to top": a floating button on the right (round on phones)
 // once you have scrolled past the start of the case
 (function () {
   var main = document.querySelector('main.case');
@@ -35,8 +35,7 @@
     buttons.push(b);
     return b;
   }
-  if (nav) nav.appendChild(make('case-top', '<span aria-hidden="true">↑</span> Back to top', 'Back to the top of the case'));
-  main.appendChild(make('case-top case-top-float', '<span aria-hidden="true">↑</span>', 'Back to the top of the case'));
+  main.appendChild(make('case-top', '<span class="case-top-arrow" aria-hidden="true">↑</span><span class="case-top-text">Back to top</span>', 'Back to the top of the case'));
   function update() {
     var show = window.scrollY > window.innerHeight * 0.8;
     buttons.forEach(function (b) { b.classList.toggle('is-shown', show); });
