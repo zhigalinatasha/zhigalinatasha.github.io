@@ -1522,3 +1522,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .case-top-float:hover { background: var(--accent-soft); }
 }
 @media (prefers-reduced-motion: reduce) { .mosaic-wrap, .case-top { transition: none; } }
+
+/* Skills: flat labels, not buttons (no outline, no pill, no hover) */
+.journey .tags { gap: 6px; }
+.journey .tag { background: rgba(107, 127, 114, .12); border: 0; border-radius: 4px; padding: 5px 9px; font-size: 12px; color: #3f4f45; cursor: default; }
