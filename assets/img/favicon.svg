@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="46%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fff6b8"/>
+      <stop offset=".55" stop-color="#ffe066"/>
+      <stop offset="1" stop-color="#ffc93a"/>
+    </radialGradient>
+  </defs>
+  <polygon points="32.00,11.50 37.82,25.49 52.92,26.70 41.42,36.56 44.93,51.30 32.00,43.40 19.07,51.30 22.58,36.56 11.08,26.70 26.18,25.49" fill="#c9a249" stroke="#c9a249" stroke-width="9" stroke-linejoin="round"/>
+  <polygon points="32.00,11.50 37.82,25.49 52.92,26.70 41.42,36.56 44.93,51.30 32.00,43.40 19.07,51.30 22.58,36.56 11.08,26.70 26.18,25.49" fill="url(#g)" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
