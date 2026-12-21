@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1605" height="1876" viewBox="0 0 1605 1876" font-family="Inter, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#7B6FD6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="240" y="100" width="1140" height="168" rx="8" fill="#EFD7DF" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="340" y="162" font-size="32" font-weight="600" fill="#D6245E">0 - The Spark</text>
+<text x="340" y="210" font-size="24" font-weight="400" fill="#D6245E">Initial raw Ideas from the user</text>
+<path d="M810,268 V318" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="240" y="320" width="1140" height="168" rx="8" fill="#DFDCF8" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="340" y="382" font-size="32" font-weight="600" fill="#7B6FD6">1 - Context</text>
+<text x="340" y="430" font-size="24" font-weight="400" fill="#8A80DE">Domain; User Profile; Constrains</text>
+<path d="M810,488 V568" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="600.0" y="570.0" width="420" height="164" rx="60" fill="#E58D8D"/>
+<text x="810" y="660" font-size="24" fill="#3A1414" text-anchor="middle">Where do you want to start?</text>
+<path d="M600,652 H422.5 V838" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1020,652 H1182.5 V838" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="100" y="840" width="645" height="230" rx="8" fill="#E1F3EE" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="200" y="902" font-size="32" font-weight="600" fill="#1F7A5A">2 - Experience Timeline</text>
+<text x="200" y="950" font-size="24" font-weight="400" fill="#1F7A5A">Onboarding; Updates; Retention anchors;</text>
+<text x="200" y="980" font-size="24" font-weight="400" fill="#1F7A5A">Drop-out and desistance risks;</text>
+<text x="200" y="1010" font-size="24" font-weight="400" fill="#1F7A5A">Taxonomy of gamification goals</text>
+<rect x="860" y="840" width="645" height="230" rx="8" fill="#F9EAE6" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="960" y="902" font-size="32" font-weight="600" fill="#C8502A">4 - Gameful Core</text>
+<text x="960" y="950" font-size="24" font-weight="400" fill="#C8502A">Game rules;  Game Loops;</text>
+<text x="960" y="980" font-size="24" font-weight="400" fill="#C8502A">Gamification &amp; Mechanics;</text>
+<text x="960" y="1010" font-size="24" font-weight="400" fill="#C8502A">Progression</text>
+<rect x="100" y="1110" width="645" height="210" rx="8" fill="#E1F3EE" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="200" y="1172" font-size="32" font-weight="600" fill="#1F7A5A">3 - Personalization and Dynamics</text>
+<text x="200" y="1220" font-size="24" font-weight="400" fill="#1F7A5A">User types;  Rationalization;</text>
+<text x="200" y="1250" font-size="24" font-weight="400" fill="#1F7A5A">Dynamics</text>
+<rect x="860" y="1110" width="645" height="210" rx="8" fill="#EEECE8" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="960" y="1172" font-size="32" font-weight="600" fill="#5F5F5F">5 - Evaluation and</text>
+<text x="960" y="1208" font-size="32" font-weight="600" fill="#5F5F5F">Feedback Loop</text>
+<text x="960" y="1256" font-size="24" font-weight="400" fill="#222">Feedback Implementation, Feedback</text>
+<text x="960" y="1292" font-size="24" font-weight="400" fill="#222">presentation</text>
+<path d="M422.5,1320 V1378" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1182.5,1320 V1378" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="262.5" y="1380.0" width="320" height="164" rx="60" fill="#E58D8D"/>
+<text x="422.5" y="1470" font-size="24" fill="#3A1414" text-anchor="middle">Gameful Core?</text>
+<rect x="1022.5" y="1380.0" width="320" height="164" rx="60" fill="#E58D8D"/>
+<text x="1182.5" y="1470" font-size="24" fill="#3A1414" text-anchor="middle">Experience Timeline?</text>
+<path d="M582.5,1462 H795 V990 H858" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1022.5,1462 H825 V920 H747" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="602.5" y="1448" font-size="24" fill="#111" text-anchor="start">Not done</text>
+<text x="1002.5" y="1448" font-size="24" fill="#111" text-anchor="end">Not done</text>
+<path d="M422.5,1544 V1606" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1182.5,1544 V1606" fill="none" stroke="#7B6FD6" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="438.5" y="1586" font-size="24" fill="#111" text-anchor="start">Done</text>
+<text x="1198.5" y="1586" font-size="24" fill="#111" text-anchor="start">Done</text>
+<rect x="240" y="1608" width="1140" height="168" rx="8" fill="#F9EAE6" stroke="#B9C1D9" stroke-width="1.2"/>
+<text x="340" y="1670" font-size="32" font-weight="600" fill="#C8502A">6 - Technology</text>
+<text x="340" y="1718" font-size="24" font-weight="400" fill="#C8502A">Platforms; Engine; Runtime and controls; Display, audio, haptics</text></svg>

@@ -1557,3 +1557,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* a little more air before each section */
 .work, .journey, .hobbies { padding-top: 124px; }
 @media (max-width: 900px) { .work, .journey, .hobbies { padding-top: 76px; } }
+
+/* GamiDoc inline images */
+.case-shot img { border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.case-shot a { display: block; cursor: zoom-in; }
+.case-shot figcaption { text-align: center; }
